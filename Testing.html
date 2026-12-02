@@ -26,7 +26,8 @@
     .coa-table td { padding: 1rem 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: top; }
     .coa-table tr:last-child td { border-bottom: none; }
     .coa-img-col { width: 120px; }
-    .coa-img { width: 105px; height: 105px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; }
+    .coa-img { width: 105px; height: 105px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    .coa-img:hover { transform: scale(1.06); border-color: #ffea00; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
     
     /* Nested List inside Column 2 */
     .coa-sublist { list-style: none; padding: 0; margin: 0; }
@@ -38,6 +39,15 @@
     .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.28rem 0.6rem; border-radius: 5px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
+
+    /* Lightbox Modal Styling */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 9, 15, 0.9); z-index: 1000; justify-content: center; align-items: center; padding: 1.5rem; cursor: zoom-out; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; text-align: center; cursor: default; }
+    .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 8px; border: 2px solid #c3dcc7; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: block; margin: 0 auto; }
+    .lightbox-caption { color: #ffea00; font-weight: 600; margin-top: 0.75rem; font-size: 1.05rem; }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; background: #593210; color: #ffffff; border: 1px solid #c3dcc7; border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; line-height: 1; }
+    .lightbox-close:hover { background: #0550ae; }
   </style>
 </head>
 <body>
@@ -53,7 +63,7 @@
 
   <div class="content-box">
     <h1>Lab Testing &amp; Certificates of Analysis (COA)</h1>
-    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z):</p>
+    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z), or click any product picture to enlarge it:</p>
 
     <div class="search-bar">
       <input type="text" id="coa-search" placeholder="Search by product name or batch..." onkeyup="handleSearchKey(event)">
@@ -72,13 +82,21 @@
     </table>
   </div>
 
-  <script>
+  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+ <script>
     const productGroups = [
       {
         title: "Sasquatch Eq-Boldenone Undecylenate",
         image: "placeholder.jpg",
         coas: [
-          { name: "Sasquatch Eq-Boldenone Undecylenate (300mg/ml)", meta: "Batch #001", url: "https://example.com" }
+          { name: "Sasquatch EQ (300mg/ml)", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
@@ -143,50 +161,68 @@
       }
     ];
 
-    function handleSearchKey(event) {
-      if (event.key === "Enter") {
+    function openLightbox(imageSrc, titleText) {
+      const lightbox = document.getElementById("image-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const caption = document.getElementById("lightbox-caption");
+      if (!lightbox || !img || !caption) return;
+
+      img.src = imageSrc;
+      img.alt = titleText;
+      caption.textContent = titleText;
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById("image-lightbox");
+      if (lightbox) {
+        lightbox.classList.remove("open");
+        }
+        }
+        document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+        closeLightbox();
+        }
+        });
+        function handleSearchKey(event) {
+        if (event.key === "Enter") {
         renderReports();
-      }
-    }
-
-    function clearSearch() {
-      const input = document.getElementById("coa-search");
-      if (input) input.value = "";
-      renderReports();
-    }
-
-    function renderReports() {
-      const tbody = document.getElementById("coa-table-body");
-      const input = document.getElementById("coa-search");
-      if (!tbody) return;
-
-      tbody.innerHTML = "";
-      const query = input ? input.value.trim().toLowerCase() : "";
-
-      const filteredGroups = productGroups
+        }
+        }
+        function clearSearch() {
+        const input = document.getElementById("coa-search");
+        if (input) input.value = "";
+        renderReports();
+        }
+        function renderReports() {
+        const tbody = document.getElementById("coa-table-body");
+        const input = document.getElementById("coa-search");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        const query = input ? input.value.trim().toLowerCase() : "";
+        const filteredGroups = productGroups
         .map(function(group) {
-          const matchingCoas = group.coas.filter(function(coa) {
-            if (!query) return true;
-            return (
-              group.title.toLowerCase().includes(query) ||
-              coa.name.toLowerCase().includes(query) ||
-              coa.meta.toLowerCase().includes(query)
-            );
-          });
-          return {
-            title: group.title,
-            image: group.image,
-            coas: matchingCoas
-          };
+        const matchingCoas = group.coas.filter(function(coa) {
+        if (!query) return true;
+        return (
+        group.title.toLowerCase().includes(query) ||
+        coa.name.toLowerCase().includes(query) ||
+        coa.meta.toLowerCase().includes(query)
+        );
+        });
+        return {
+        title: group.title,
+        image: group.image,
+        coas: matchingCoas
+        };
         })
         .filter(function(group) {
-          return group.coas.length > 0;
+        return group.coas.length > 0;
         })
         .sort(function(a, b) {
-          return a.title.localeCompare(b.title);
+        return a.title.localeCompare(b.title);
         });
-
-      if (filteredGroups.length === 0) {
+        if (filteredGroups.length === 0) {
         const emptyRow = document.createElement("tr");
         const emptyCell = document.createElement("td");
         emptyCell.colSpan = 2;
@@ -195,23 +231,22 @@
         emptyRow.appendChild(emptyCell);
         tbody.appendChild(emptyRow);
         return;
-      }
-
-      for (let i = 0; i < filteredGroups.length; i++) {
+        }
+        for (let i = 0; i < filteredGroups.length; i++) {
         const group = filteredGroups[i];
-
         const tr = document.createElement("tr");
-
-        // Column 1: Picture
+        // Column 1: Picture with hover pop & click-to-enlarge
         const imgTd = document.createElement("td");
         imgTd.className = "coa-img-col";
-
         const img = document.createElement("img");
         img.src = group.image;
         img.alt = group.title;
+        img.title = "Click to enlarge";
         img.className = "coa-img";
+        img.addEventListener("click", function() {
+        openLightbox(group.image, group.title);
+        });
         imgTd.appendChild(img);
-
         // Column 2: List of Name, Batch, URL
         const listTd = document.createElement("td");
         const ul = document.createElement("ul");
@@ -246,6 +281,9 @@
         }
         }
         renderReports();
+
+
+
 
  </script>
 </body>
