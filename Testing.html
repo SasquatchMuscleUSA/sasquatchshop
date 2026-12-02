@@ -34,8 +34,9 @@
     .coa-subitem { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: wrap; }
     .coa-subitem:first-child { padding-top: 0; }
     .coa-subitem:last-child { border-bottom: none; padding-bottom: 0; }
-    .coa-name { font-size: 1rem; color: #9E9D5A; font-weight: bold; display: block; }
-    .coa-meta { color: #b0b8c0; font-size: 0.88rem; margin-top: 0.2rem; }
+    .coa-name { font-size: 1rem; color: #9E9D5A; font-weight: bold; display: inline; }
+    .coa-meta { color: #b0b8c0; font-size: 0.88rem; display: inline; }
+
     .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.28rem 0.6rem; border-radius: 5px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
@@ -257,11 +258,12 @@
         li.className = "coa-subitem";
         const infoDiv = document.createElement("div");
         const nameDiv = document.createElement("div");
+        const nameDiv = document.createElement("span");
         nameDiv.className = "coa-name";
         nameDiv.textContent = coa.name;
-        const metaDiv = document.createElement("div");
+        const metaDiv = document.createElement("span");
         metaDiv.className = "coa-meta";
-        metaDiv.textContent = coa.meta;
+        metaDiv.textContent = " • " + coa.meta;
         infoDiv.appendChild(nameDiv);
         infoDiv.appendChild(metaDiv);
         const link = document.createElement("a");
