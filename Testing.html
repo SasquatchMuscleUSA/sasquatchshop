@@ -26,7 +26,8 @@
     .coa-table td { padding: 1rem 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: top; }
     .coa-table tr:last-child td { border-bottom: none; }
     .coa-img-col { width: 120px; }
-    .coa-img { width: 105px; height: 105px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; }
+    .coa-img { width: 105px; height: 105px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; cursor: zoom-in; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .coa-img:hover { transform: scale(1.04); border-color: #ffea00; }
     
     /* Nested List inside Column 2 */
     .coa-sublist { list-style: none; padding: 0; margin: 0; }
@@ -38,6 +39,15 @@
     .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
+
+    /* Lightbox Modal Styling */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 9, 15, 0.9); z-index: 1000; justify-content: center; align-items: center; padding: 1.5rem; cursor: zoom-out; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; text-align: center; cursor: default; }
+    .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 8px; border: 2px solid #c3dcc7; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: block; margin: 0 auto; }
+    .lightbox-caption { color: #ffea00; font-weight: 600; margin-top: 0.75rem; font-size: 1.05rem; }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; background: #593210; color: #ffffff; border: 1px solid #c3dcc7; border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; line-height: 1; }
+    .lightbox-close:hover { background: #0550ae; }
   </style>
 </head>
 <body>
@@ -53,7 +63,7 @@
 
   <div class="content-box">
     <h1>Lab Testing &amp; Certificates of Analysis (COA)</h1>
-    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z):</p>
+    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z), or click a product image to enlarge it:</p>
 
     <div class="search-bar">
       <input type="text" id="coa-search" placeholder="Search by product name or batch..." onkeyup="handleSearchKey(event)">
@@ -70,6 +80,15 @@
       </thead>
       <tbody id="coa-table-body"></tbody>
     </table>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <script>
@@ -100,125 +119,139 @@
         title: "Sasquatch Sustanon 250",
         image: "Sust250.png",
         coas: [
-          { name: "Sasquatch Sustanon 250 (250mg/ml)", meta: "Batch #A0016-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56971-Sustanon_250_4DUKUGRKXBVT" }
+          { name: "Sasquatch Sustanon 250 (250mg/ml)", meta: "Batch #A0016-1 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Sasquatch Testosterone A",
         image: "placeholder.jpg",
         coas: [
-          { name: "Sasquatch Testosterone A (125mg/ml)", meta: "Batch #A0009-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56973-Testosterone_Acetate_HG1PS7SFYPC9" }
+          { name: "Sasquatch Testosterone A (125mg/ml)", meta: "Batch #A0009-1 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Sasquatch Testosterone C",
         image: "placeholder.jpg",
         coas: [
-          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56974-Testosterone_Cypionate_QTDY44I8FU9Z" },
-          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-2 • Third-Party Lab Report", url: "https://janoshik.com/tests/56975-Testosterone_Cypionate_XY7M24166NT9" },
-          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-3 • Third-Party Lab Report", url: "https://janoshik.com/tests/56976-Testosterone_Cypionate_G49SDAELSI58" }
+          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-1 • Third-Party Lab Report", url: "https://janoshik.com" },
+          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-2 • Third-Party Lab Report", url: "https://janoshik.com" },
+          { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #A0011-3 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Sasquatch Testosterone E",
         image: "placeholder.jpg",
         coas: [
-          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56977-Testosterone_Enanthate_LKBGYT714AEW" },
-          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-2 • Third-Party Lab Report", url: "https://verify.janoshik.com/tests/56978-Testosterone_Enanthate_BNJ32D1TRHZ6" },
-          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-3 • Third-Party Lab Report", url: "https://janoshik.com/tests/56979-Testosterone_Enanthate_A2CJUKX57B1V" }
+          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-1 • Third-Party Lab Report", url: "https://janoshik.com" },
+          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-2 • Third-Party Lab Report", url: "https://janoshik.com" },
+          { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #A0013-3 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Sasquatch Testosterone P",
         image: "TestP.png",
         coas: [
-          { name: "Sasquatch Testosterone P (100mg/ml)", meta: "Batch #A0015-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56972-Testosterone_Propionate_917JP4HMB1HC" }
+          { name: "Sasquatch Testosterone P (100mg/ml)", meta: "Batch #A0015-1 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Sasquatch Trenbolone E",
         image: "placeholder.jpg",
         coas: [
-          { name: "Sasquatch Trenbolone E (250mg/ml)", meta: "Batch #A0030-1 • Third-Party Lab Report", url: "https://janoshik.com/tests/56970-Trenbolone_Enanthate_Q8IGSL4J5UZH" }
+          { name: "Sasquatch Trenbolone E (250mg/ml)", meta: "Batch #A0030-1 • Third-Party Lab Report", url: "https://janoshik.com" }
         ]
       }
     ];
 
-    function handleSearchKey(event) {
-      if (event.key === "Enter") {
-        renderReports();
-      }
+    function openLightbox(imageSrc, titleText) {
+      const lightbox = document.getElementById("image-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const caption = document.getElementById("lightbox-caption");
+      if (!lightbox || !img || !caption) return;
+
+      img.src = imageSrc;
+      img.alt = titleText;
+      caption.textContent = titleText;
+      lightbox.classList.add("open");
     }
 
-    function clearSearch() {
-      const input = document.getElementById("coa-search");
-      if (input) input.value = "";
-      renderReports();
-    }
-
-    function renderReports() {
-      const tbody = document.getElementById("coa-table-body");
-      const input = document.getElementById("coa-search");
-      if (!tbody) return;
-
-      const query = input ? input.value.trim().toLowerCase() : "";
-
-      const filteredGroups = productGroups
-        .map(function(group) {
-          const matchingCoas = group.coas.filter(function(coa) {
-            if (!query) return true;
-            return (
-              group.title.toLowerCase().includes(query) ||
-              coa.name.toLowerCase().includes(query) ||
-              coa.meta.toLowerCase().includes(query)
-            );
-          });
-          return {
-            title: group.title,
-            image: group.image,
-            coas: matchingCoas
-          };
-        })
-        .filter(function(group) {
-          return group.coas.length > 0;
-        })
-        .sort(function(a, b) {
-          return a.title.localeCompare(b.title);
-        });
-
-      if (filteredGroups.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="2" class="no-results">No matching lab reports found.</td></tr>';
-        return;
-      }
-
-      let html = "";
-      for (let i = 0; i < filteredGroups.length; i++) {
-        const group = filteredGroups[i];
-
-        let sublistHtml = '<ul class="coa-sublist">';
-        for (let j = 0; j < group.coas.length; j++) {
-          const coa = group.coas[j];
-          sublistHtml += '<li class="coa-subitem">' +
-            '<div>' +
-              '<strong class="coa-name">' + coa.name + '</strong>' +
-              '<div class="coa-meta">' + coa.meta + '</div>' +
-            '</div>' +
-            '<a href="' + coa.url + '" target="_blank" rel="noopener" class="coa-btn">View COA</a>' +
-          '</li>';
-        }
-        sublistHtml += '</ul>';
-
-        html += '<tr>' +
-          '<td class="coa-img-col">' +
-            '<img src="' + group.image + '" alt="' + group.title + '" class="coa-img">' +
-          '</td>' +
-          '<td>' + sublistHtml + '</td>' +
-        '</tr>';
-      }
-      tbody.innerHTML = html;
-    }
-
-    renderReports();
+    function closeLightbox() {
+      const lightbox = document.getElementById("image-lightbox");
+if (lightbox) {
+lightbox.classList.remove("open");
+}
+}
+document.addEventListener("keydown", function(event) {
+if (event.key === "Escape") {
+closeLightbox();
+}
+});
+function handleSearchKey(event) {
+if (event.key === "Enter") {
+renderReports();
+}
+}
+function clearSearch() {
+const input = document.getElementById("coa-search");
+if (input) input.value = "";
+renderReports();
+}
+function renderReports() {
+const tbody = document.getElementById("coa-table-body");
+const input = document.getElementById("coa-search");
+if (!tbody) return;
+const query = input ? input.value.trim().toLowerCase() : "";
+const filteredGroups = productGroups
+.map(function(group) {
+const matchingCoas = group.coas.filter(function(coa) {
+if (!query) return true;
+return (
+group.title.toLowerCase().includes(query) ||
+coa.name.toLowerCase().includes(query) ||
+coa.meta.toLowerCase().includes(query)
+);
+});
+return {
+title: group.title,
+image: group.image,
+coas: matchingCoas
+};
+})
+.filter(function(group) {
+return group.coas.length > 0;
+})
+.sort(function(a, b) {
+return a.title.localeCompare(b.title);
+});
+if (filteredGroups.length === 0) {
+tbody.innerHTML = 'No matching lab reports found.';
+return;
+}
+let html = "";
+for (let i = 0; i < filteredGroups.length; i++) {
+const group = filteredGroups[i];
+let sublistHtml = '';
+for (let j = 0; j < group.coas.length; j++) {
+const coa = group.coas[j];
+sublistHtml += '' +
+'' +
+'' + coa.name + '' +
+'' + coa.meta + '' +
+'' +
+'View COA' +
+'';
+}
+sublistHtml += '';
+html += '' +
+'' +
+'<img src="' + group.image + '" alt="' + group.title + '" class="coa-img" onclick="openLightbox('' + group.image + '', '' + group.title.replace(/'/g, "\'") + '')" title="Click to enlarge">' +
+'' +
+'' + sublistHtml + '' +
+'';
+}
+tbody.innerHTML = html;
+}
+renderReports();
   </script>
 </body>
 </html>
