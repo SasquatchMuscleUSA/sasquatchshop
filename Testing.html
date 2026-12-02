@@ -36,7 +36,7 @@
     .coa-subitem:last-child { border-bottom: none; padding-bottom: 0; }
     .coa-name { font-size: 1rem; color: #9E9D5A; }
     .coa-meta { color: #b0b8c0; font-size: 0.88rem; margin-top: 0.2rem; }
-    .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+    .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.3rem 0.65rem; border-radius: 5px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
 
@@ -83,7 +83,7 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()">
     <div class="lightbox-content" onclick="event.stopPropagation()">
       <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
       <img id="lightbox-img" src="" alt="" class="lightbox-img">
@@ -163,95 +163,95 @@
       }
     ];
 
-    function openLightbox(imageSrc, titleText) {
+    function openLightboxFromImg(imgElement) {
       const lightbox = document.getElementById("image-lightbox");
       const img = document.getElementById("lightbox-img");
       const caption = document.getElementById("lightbox-caption");
-      if (!lightbox || !img || !caption) return;
+      if (!lightbox || !img || !caption || !imgElement) return;
 
-      img.src = imageSrc;
-      img.alt = titleText;
-      caption.textContent = titleText;
+      img.src = imgElement.getAttribute("src");
+      img.alt = imgElement.getAttribute("alt");
+      caption.textContent = imgElement.getAttribute("alt");
       lightbox.classList.add("open");
     }
 
     function closeLightbox() {
       const lightbox = document.getElementById("image-lightbox");
-if (lightbox) {
-lightbox.classList.remove("open");
-}
-}
-document.addEventListener("keydown", function(event) {
-if (event.key === "Escape") {
-closeLightbox();
-}
-});
-function handleSearchKey(event) {
-if (event.key === "Enter") {
-renderReports();
-}
-}
-function clearSearch() {
-const input = document.getElementById("coa-search");
-if (input) input.value = "";
-renderReports();
-}
-function renderReports() {
-const tbody = document.getElementById("coa-table-body");
-const input = document.getElementById("coa-search");
-if (!tbody) return;
-const query = input ? input.value.trim().toLowerCase() : "";
-const filteredGroups = productGroups
-.map(function(group) {
-const matchingCoas = group.coas.filter(function(coa) {
-if (!query) return true;
-return (
-group.title.toLowerCase().includes(query) ||
-coa.name.toLowerCase().includes(query) ||
-coa.meta.toLowerCase().includes(query)
-);
-});
-return {
-title: group.title,
-image: group.image,
-coas: matchingCoas
-};
-})
-.filter(function(group) {
-return group.coas.length > 0;
-})
-.sort(function(a, b) {
-return a.title.localeCompare(b.title);
-});
-if (filteredGroups.length === 0) {
-tbody.innerHTML = 'No matching lab reports found.';
-return;
-}
-let html = "";
-for (let i = 0; i < filteredGroups.length; i++) {
-const group = filteredGroups[i];
-let sublistHtml = '';
-for (let j = 0; j < group.coas.length; j++) {
-const coa = group.coas[j];
-sublistHtml += '' +
-'' +
-'' + coa.name + '' +
-'' + coa.meta + '' +
-'' +
-'View COA' +
-'';
-}
-sublistHtml += '';
-html += '' +
-'' +
-'<img src="' + group.image + '" alt="' + group.title + '" class="coa-img" onclick="openLightbox('' + group.image + '', '' + group.title.replace(/'/g, "\'") + '')" title="Click to enlarge">' +
-'' +
-'' + sublistHtml + '' +
-'';
-}
-tbody.innerHTML = html;
-}
-renderReports();
-  </script>
+      if (lightbox) {
+      lightbox.classList.remove("open");
+      }
+      }
+      document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+      closeLightbox();
+      }
+      });
+      function handleSearchKey(event) {
+      if (event.key === "Enter") {
+      renderReports();
+      }
+      }
+      function clearSearch() {
+      const input = document.getElementById("coa-search");
+      if (input) input.value = "";
+      renderReports();
+      }
+      function renderReports() {
+      const tbody = document.getElementById("coa-table-body");
+      const input = document.getElementById("coa-search");
+      if (!tbody) return;
+      const query = input ? input.value.trim().toLowerCase() : "";
+      const filteredGroups = productGroups
+      .map(function(group) {
+      const matchingCoas = group.coas.filter(function(coa) {
+      if (!query) return true;
+      return (
+      group.title.toLowerCase().includes(query) ||
+      coa.name.toLowerCase().includes(query) ||
+      coa.meta.toLowerCase().includes(query)
+      );
+      });
+      return {
+      title: group.title,
+      image: group.image,
+      coas: matchingCoas
+      };
+      })
+      .filter(function(group) {
+      return group.coas.length > 0;
+      })
+      .sort(function(a, b) {
+      return a.title.localeCompare(b.title);
+      });
+      if (filteredGroups.length === 0) {
+      tbody.innerHTML = 'No matching lab reports found.';
+      return;
+      }
+      let html = "";
+      for (let i = 0; i < filteredGroups.length; i++) {
+      const group = filteredGroups[i];
+      let sublistHtml = '';
+      for (let j = 0; j < group.coas.length; j++) {
+      const coa = group.coas[j];
+      sublistHtml += '' +
+      '' +
+      '' + coa.name + '' +
+      '' + coa.meta + '' +
+      '' +
+      'View COA' +
+      '';
+      }
+      sublistHtml += '';
+      html += '' +
+      '' +
+      '' +
+      '' +
+      '' + sublistHtml + '' +
+      '';
+      }
+      tbody.innerHTML = html;
+      }
+      renderReports();
+ </script>
 </body>
 </html>
