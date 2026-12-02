@@ -19,13 +19,19 @@
     .search-btn:hover { background: #0550ae; }
     .clear-btn { background: #6e7781; color: #ffffff; border: none; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
     .clear-btn:hover { background: #57606a; }
-    .coa-list { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-    .coa-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid #3c443e; gap: 1rem; flex-wrap: wrap; }
-    .coa-item:last-child { border-bottom: none; }
-    .coa-meta { color: #b0b8c0; font-size: 0.9rem; }
-    .coa-btn { background: #593210; color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
+    
+    /* Table Styling */
+    .coa-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .coa-table th { text-align: left; padding: 0.75rem; border-bottom: 2px solid #c3dcc7; color: #ffea00; font-size: 0.95rem; }
+    .coa-table td { padding: 1rem 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: middle; }
+    .coa-table tr:last-child td { border-bottom: none; }
+    .coa-img-col { width: 110px; }
+    .coa-img { width: 95px; height: 95px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; }
+    .coa-name { font-size: 1.05rem; color: #9E9D5A; }
+    .coa-meta { color: #b0b8c0; font-size: 0.9rem; margin: 0.35rem 0 0.75rem 0; }
+    .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.45rem 0.95rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
     .coa-btn:hover { background: #0550ae; }
-    .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; }
+    .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
   </style>
 </head>
 <body>
@@ -49,21 +55,29 @@
       <button type="button" class="clear-btn" onclick="clearSearch()">Clear</button>
     </div>
 
-    <ul class="coa-list" id="coa-list"></ul>
+    <table class="coa-table">
+      <thead>
+        <tr>
+          <th class="coa-img-col">Product</th>
+          <th>Details &amp; Lab Report</th>
+        </tr>
+      </thead>
+      <tbody id="coa-table-body"></tbody>
+    </table>
   </div>
 
   <script>
-    // Add or edit your lab reports here in any order—they will automatically display A–Z
+    // Update the "image" field with each product's actual image filename or URL
     const reports = [
-      { name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Testosterone P (100mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Testosterone A (125mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Sustanon 250 (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Eq-Boldenone Undecylenate (300mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Nandrolone Decanoate (200mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Trenbolone E (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
-      { name: "Sasquatch Masteron E (200mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" }
+      { image: "placeholder.jpg", name: "Sasquatch Testosterone E (300mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Testosterone C (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Testosterone P (100mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Testosterone A (125mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Sustanon 250 (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Eq-Boldenone Undecylenate (300mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Nandrolone Decanoate (200mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Trenbolone E (250mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" },
+      { image: "placeholder.jpg", name: "Sasquatch Masteron E (200mg/ml)", meta: "Batch #001 • Third-Party Lab Report", url: "https://example.com" }
     ];
 
     function handleSearchKey(event) {
@@ -79,9 +93,9 @@
     }
 
     function renderReports() {
-      const list = document.getElementById("coa-list");
+      const tbody = document.getElementById("coa-table-body");
       const input = document.getElementById("coa-search");
-      if (!list) return;
+      if (!tbody) return;
 
       const query = input ? input.value.trim().toLowerCase() : "";
 
@@ -95,20 +109,25 @@
       });
 
       if (sorted.length === 0) {
-        list.innerHTML = '<li class="no-results">No matching lab reports found.</li>';
+        tbody.innerHTML = '<tr><td colspan="2" class="no-results">No matching lab reports found.</td></tr>';
         return;
       }
 
       let html = "";
       for (let i = 0; i < sorted.length; i++) {
         const item = sorted[i];
-        html += '<li class="coa-item">' +
-          '<div><strong>' + item.name + '</strong><br>' +
-          '<span class="coa-meta">' + item.meta + '</span></div>' +
-          '<a href="' + item.url + '" target="_blank" rel="noopener" class="coa-btn">View COA</a>' +
-          '</li>';
+        html += '<tr>' +
+          '<td class="coa-img-col">' +
+            '<img src="' + item.image + '" alt="' + item.name + '" class="coa-img">' +
+          '</td>' +
+          '<td>' +
+            '<strong class="coa-name">' + item.name + '</strong>' +
+            '<div class="coa-meta">' + item.meta + '</div>' +
+            '<a href="' + item.url + '" target="_blank" rel="noopener" class="coa-btn">View COA</a>' +
+          '</td>' +
+        '</tr>';
       }
-      list.innerHTML = html;
+      tbody.innerHTML = html;
     }
 
     renderReports();
