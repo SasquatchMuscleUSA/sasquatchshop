@@ -32,13 +32,13 @@
 
     /* Nested List inside Column 2 */
     .coa-sublist { list-style: none; padding: 0; margin: 0; }
-    .coa-subitem { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: wrap; }
-    .coa-subitem:first-child { padding-top: 0; }
-    .coa-subitem:last-child { border-bottom: none; padding-bottom: 0; }
-    .coa-name { font-size: 1rem; color: #9E9D5A; font-weight: bold; display: inline; }
-    .coa-meta { color: #b0b8c0; font-size: 0.88rem; display: inline; }
-
-    .coa-btn { display: inline-block; background: #593210; color: #ffffff; text-decoration: none; padding: 0.28rem 0.6rem; border-radius: 5px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+    .coa-sublist { list-style: none; padding: 0; margin: 0; }
+    .coa-subitem { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: nowrap; }
+    .coa-subitem:last-child { border-bottom: none; }
+    .coa-subitem > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
+    .coa-name { font-size: 0.88rem; font-weight: 600; color: #ffffff; }
+    .coa-meta { font-size: 0.82rem; color: #c3dcc7; white-space: nowrap; }
+    .coa-btn { flex-shrink: 0; white-space: nowrap; font-size: 0.8rem; padding: 0.32rem 0.7rem; background: #ffea00; color: #0f2419; font-weight: 700; border-radius: 4px; text-decoration: none; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
 
