@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Sasquatch Muscle</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #9E9D5A; background-color: #02090F; }
+    .banner-wrapper { margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid #c3dcc7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); background: #0f2419; }
+    .banner-img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .nav-bar { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .nav-link { display: inline-block; background: #262B27; color: #9E9D5A; border: 1px solid #c3dcc7; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; }
+    .nav-link:hover { background: #593210; color: #ffffff; }
+    .nav-link.active { background: #163020; color: #ffea00; border-color: #ffea00; }
+    .content-box { background: #262B27; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1.5rem; }
+    .content-box h1 { margin-top: 0; }
+    .search-bar { display: flex; gap: 0.5rem; margin: 1rem 0 1.25rem 0; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 200px; padding: 0.55rem 0.75rem; border: 1px solid #A7ADB3; border-radius: 6px; font-size: 0.95rem; background: #ffffff; color: #222222; }
+    .search-btn { background: #593210; color: #ffffff; border: none; padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+    .search-btn:hover { background: #0550ae; }
+    .clear-btn { background: #6e7781; color: #ffffff; border: none; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+    .clear-btn:hover { background: #57606a; }
+
+    /* FAQ Accordion Styling */
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
+    .faq-item { background: #1a1f1b; border: 1px solid #3c443e; border-radius: 6px; overflow: hidden; transition: border-color 0.18s ease; }
+    .faq-item[open] { border-color: #c3dcc7; }
+    .faq-question { list-style: none; padding: 0.9rem 1rem; font-weight: 700; font-size: 1rem; color: #ffea00; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question:hover { background: #2d342e; }
+    .faq-icon { color: #c3dcc7; font-size: 1.2rem; font-weight: bold; flex-shrink: 0; transition: transform 0.2s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); color: #ffea00; }
+    .faq-answer { padding: 0 1rem 1rem 1rem; color: #c3dcc7; font-size: 0.95rem; line-height: 1.55; border-top: 1px dashed #3c443e; margin-top: 0.25rem; padding-top: 0.75rem; }
+    .faq-answer a { color: #ffea00; text-decoration: underline; }
+    .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="banner-wrapper">
+    <img src="SasquatchLargeBanner.jpg" alt="Sasquatch Muscle" class="banner-img">
+  </div>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-link">Store</a>
+    <a href="Testing.html" class="nav-link">COA / Testing</a>
+    <a href="FAQ.html" class="nav-link active">FAQ</a>
+  </nav>
+
+  <div class="content-box">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about ordering, payments, shipping, and third-party lab testing:</p>
+
+    <div class="search-bar">
+      <input type="text" id="faq-search" placeholder="Search questions or keywords..." onkeyup="handleSearchKey(event)">
+      <button type="button" class="search-btn" onclick="renderFaqs()">Search</button>
+      <button type="button" class="clear-btn" onclick="clearSearch()">Clear</button>
+    </div>
+
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+
+  <script>
+    const faqs = [
+      {
+        question: "How do I place an order?",
+        answer: "Add your desired items to the cart on the <a href='index.html'>Store</a> page, fill out all required shipping and payment fields, and click <strong>Submit &amp; Generate Order</strong>. Copy your generated order summary (or click <strong>Send via Email</strong>) and email it to <strong>SasquatchMuscleUSA@proton.me</strong>."
+      },
+      {
+        question: "What payment methods do you accept?",
+        answer: "We currently accept cryptocurrency payments including <strong>Bitcoin (BTC)</strong>, <strong>Ethereum (ETH)</strong>, <strong>Litecoin (LTC)</strong>, <strong>Monero (XMR)</strong>, <strong>Tron (TRX)</strong>, and <strong>USDT-TRC20</strong>. Once we receive your order email, we will reply with the exact wallet address and payment instructions."
+      },
+      {
+        question: "How much is shipping and how fast do orders ship?",
+        answer: "Shipping is a flat rate of <strong>$20.00</strong> per order. Orders are typically processed and shipped within 24&ndash;48 hours after cryptocurrency payment confirmation."
+      },
+      {
+        question: "Where can I view third-party lab testing (COAs)?",
+        answer: "All available batch test reports and product photos are posted on our <a href='Testing.html'>COA / Testing</a> page. You can search by product name or batch number and click any report link to verify results directly."
+      },
+      {
+        question: "What if an item is marked 'Out of Stock'?",
+        answer: "Items marked <strong>Out of Stock</strong> cannot be added to the cart until the next batch completes production and quality testing. Check back soon or email us for restock updates."
+      },
+      {
+        question: "How can I contact support or check on an existing order?",
+        answer: "Reach out anytime at <strong>SasquatchMuscleUSA@proton.me</strong> and include your <strong>Order Number</strong> (e.g., <code>ORD-YYYYMMDD-XXXX</code>) in the subject line for the fastest response."
+      }
+    ];
+
+    function renderFaqs() {
+      const list = document.getElementById("faq-list");
+      const query = document.getElementById("faq-search").value.trim().toLowerCase();
+
+      const filtered = faqs.filter(function(item) {
+        return item.question.toLowerCase().includes(query) || item.answer.toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="no-results">No matching questions found. Try another keyword or click Clear.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(function(item) {
+        return '<details class="faq-item"' + (query ? ' open' : '') + '>' +
+          '<summary class="faq-question">' +
+            '<span>' + item.question + '</span>' +
+            '<span class="faq-icon">+</span>' +
+          '</summary>' +
+          '<div class="faq-answer">' + item.answer + '</div>' +
+        '</details>';
+      }).join("");
+    }
+
+    function handleSearchKey(event) {
+      renderFaqs();
+    }
+
+    function clearSearch() {
+      document.getElementById("faq-search").value = "";
+      renderFaqs();
+    }
+
+    renderFaqs();
+  </script>
+</body>
+</html>
 
