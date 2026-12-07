@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sasquatch Muscle Store</title>
+  <!-- REPLACE WITH YOUR ACTUAL BTCPAY SERVER DOMAIN -->
+  <script src="https://your-btcpay-domain.com"></script>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #9E9D5A; background-color: #02090F; }
     .banner-wrapper { margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid #c3dcc7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); background: #0f2419; }
@@ -22,27 +24,22 @@
     .product-desc { margin: 0.25rem 0 0.75rem 0; color: #b0b8c0; font-size: 0.9rem; }
     button { background: #593210; color: white; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-right: 0.5rem; margin-top: 0.5rem; }
     button:disabled {background-color: #555555; color: #999999; cursor: not-allowed; opacity: 0.65; }
-    button:disabled:hover {background-color: #555555; /* Prevents hover color change */ }
+    button:disabled:hover {background-color: #555555; }
     button:hover { background: #0550ae; }
     button.secondary { background: #6e7781; }
     button.secondary:hover { background: #0550ae; }
-    button.success { background: #1a7f37; }
+    button.success { background: #1a7f37; font-weight: 700; }
     button.success:hover { background: #116329; }
     button.danger { background: #cf222e; }
     button.danger:hover { background: #a40e26; }
     button.qty-btn { padding: 0.25rem 0.6rem; margin: 0 0.25rem; font-size: 0.85rem; }
     @keyframes pulseFlash {
-          0%, 100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0.15; /* Change to 0 if you want it to disappear completely */
-          }
-        }
-        
-        .flash-text {
-          animation: pulseFlash 2s infinite ease-in-out;
-        }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+    .flash-text {
+      animation: pulseFlash 2s infinite ease-in-out;
+    }
     .cart-box { background: #0E2407; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1.5rem; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #2b4522; gap: 0.5rem; flex-wrap: wrap; }
     .cart-controls { display: flex; align-items: center; }
@@ -76,11 +73,10 @@
   </nav>
 
   <h1>Product Catalog</h1>
-    <div style="margin-bottom: 24px;">
-      <h1 class="flash-text" style="color: #FFD700; font-size: 1.2rem; margin: 0;">*For a limited time, enjoy SST Intro Pricing</h1>
-      <h1 class="flash-text" style="display: block; width: 100%; color: #FFD700; font-size: 1.1rem; margin: 4px 0 24px 0;">**Orals Coming Soon!</h1>
-
-    </div>
+  <div style="margin-bottom: 24px;">
+    <h1 class="flash-text" style="color: #FFD700; font-size: 1.2rem; margin: 0;">*For a limited time, enjoy SST Intro Pricing</h1>
+    <h1 class="flash-text" style="display: block; width: 100%; color: #FFD700; font-size: 1.1rem; margin: 4px 0 24px 0;">**Orals Coming Soon!</h1>
+  </div>
 
   <div class="grid" id="product-list"></div>
 
@@ -119,13 +115,11 @@
         <option value="Bitcoin">Bitcoin</option>
         <option value="Ethereum">Ethereum</option>
         <option value="XMR">XMR</option>
-        
         <!--  
         <option value="Litecoin">Litecoin</option>
         <option value="TRX">Tron</option>
         <option value="USDT-TRC20">USDT-TRC20</option>
         -->
-        
       </select>
     </div>
 
@@ -136,16 +130,35 @@
       <div class="order-badge">Order Number: <span id="display-order-id"></span></div>
       <h4>Order Summary:</h4>
       <textarea id="order-text" readonly></textarea>
-      <p class="send-note">Send order to: <strong>SasquatchMuscleUSA@proton.me</strong></p>
+      <p class="send-note">Review your order details above, then click <strong>Pay Now</strong> to complete your crypto payment.</p>
+      
+      <!-- Hidden BTCPay Pay Button Form -->
+      <form id="btcpay-form" method="POST" action="https://your-btcpay-domain.com" class="hidden">
+        <input type="hidden" name="storeId" id="btcpay-store-id" value="">
+        <input type="hidden" name="price" id="btcpay-price" value="">
+        <input type="hidden" name="currency" value="USD">
+        <input type="hidden" name="orderId" id="btcpay-order-id" value="">
+        <input type="hidden" name="buyerEmail" id="btcpay-buyer-email" value="">
+        <input type="hidden" name="checkoutDesc" id="btcpay-checkout-desc" value="">
+        <input type="hidden" name="defaultPaymentMethod" id="btcpay-payment-method" value="">
+        <input type="hidden" name="jsonResponse" value="true">
+      </form>
+
       <div>
-        <button type="button" class="success" onclick="sendViaEmail()">Send via Email</button>
-        <button type="button" onclick="copyText()">Copy to Clipboard</button>
+        <button type="button" class="success" id="pay-now-btn" onclick="triggerBtcPay()">Pay Now</button>
+        <button type="button" onclick="copyText()">Copy Order Summary</button>
       </div>
     </div>
   </div>
 
-    <script>
-    const storeEmail = "SasquatchMuscleUSA@proton.me";
+  <script>
+    // =============================================================================================
+    // BTCPAY SERVER CONFIGURATION (UPDATE THESE)
+    // ==========================================d=================================================
+    const btcPayUrl = "https://YOUR-BTCPAY-DOMAIN.COM";
+    const btcPayStoreId = "YOUR_STORE_ID";
+    // ==========================================
+
     const flatShippingRate = 20.00;
 
     const products = [
@@ -161,160 +174,147 @@
       { id: 18, image: "SasquatchIconThumbnail.png", name: "Sasquatch Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
       { id: 20, image: "SasquatchIconThumbnail.png", name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
       { id: 21, image: "SasquatchIconThumbnail.png", name: "Sasquatch Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
-    ];
-
-    let cart = [];
-    let currentOrderId = "";
-
-    function createOrderNumber() {
+      ];
+      let cart = [];
+      let currentOrderId = "";
+      function createOrderNumber() {
       const now = new Date();
       const year = now.getFullYear();
       const month = String(now.getMonth() + 1).padStart(2, "0");
       const day = String(now.getDate()).padStart(2, "0");
       const randomPart = Math.floor(1000 + Math.random() * 9000);
       return "ORD-" + year + month + day + "-" + randomPart;
-    }
-
-    function renderProducts() {
+      }
+      function renderProducts() {
       const list = document.getElementById("product-list");
       if (!list) return;
       let html = "";
       for (let i = 0; i < products.length; i++) {
-        const p = products[i];
-        const imgHtml = p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="product-thumb">' : "";
-        const oldPriceHtml = p.oldPrice ? '<span class="old-price">$' + Number(p.oldPrice).toFixed(2) + '</span>' : "";
-        
-        // Check if product is in stock (defaults to true if inStock is omitted)
-        const isAvailable = p.inStock !== false;
-        const disabledAttr = isAvailable ? '' : ' disabled';
-        const btnText = isAvailable ? 'Add to Cart' : 'Out of Stock';
-
-        html += '<div class="card">' +
-          '<div><div class="product-header">' + imgHtml + '<h3>' + p.name + '</h3></div>' +
-          '<p class="product-desc">' + p.desc + '</p></div>' +
-          '<div><p><strong>$' + Number(p.price).toFixed(2) + '</strong>' + oldPriceHtml + '</p>' +
-          '<button type="button" onclick="addToCart(' + p.id + ')"' + disabledAttr + '>' + btnText + '</button></div>' +
-          '</div>';
+      const p = products[i];
+      const imgHtml = p.image ? '' : "";
+      const oldPriceHtml = p.oldPrice ? '$' + Number(p.oldPrice).toFixed(2) + '' : "";
+      const isAvailable = p.inStock !== false;
+      const disabledAttr = isAvailable ? '' : ' disabled';
+      const btnText = isAvailable ? 'Add to Cart' : 'Out of Stock';
+      html += '' +
+      '' + imgHtml + '' + p.name + '' +
+      '' + p.desc + '' +
+      '$' + Number(p.price).toFixed(2) + '' + oldPriceHtml + '' +
+      '<button type="button" onclick="addToCart(' + p.id + ')"' + disabledAttr + '>' + btnText + '' +
+      '';
       }
       list.innerHTML = html;
-    }
-
-
-
-      
-    function addToCart(id) {
+      }
+      function addToCart(id) {
       const product = products.find(function(p) { return p.id === id; });
       if (!product) return;
       const existing = cart.find(function(item) { return item.id === id; });
       if (existing) {
-        existing.qty += 1;
+      existing.qty += 1;
       } else {
-        cart.push({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
+      cart.push({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
       }
       updateCart();
-    }
-
-    function changeQty(id, delta) {
+      }
+      function changeQty(id, delta) {
       const item = cart.find(function(i) { return i.id === id; });
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) {
-        removeItem(id);
+      removeItem(id);
       } else {
-        updateCart();
+      updateCart();
       }
-    }
-
-    function removeItem(id) {
+      }
+      function removeItem(id) {
       cart = cart.filter(function(item) { return item.id !== id; });
       updateCart();
-    }
-
-    function updateCart() {
+      }
+      function updateCart() {
       const container = document.getElementById("cart-items");
       const subtotalEl = document.getElementById("cart-subtotal");
       const shippingEl = document.getElementById("cart-shipping");
       const totalEl = document.getElementById("cart-total");
-
       if (cart.length === 0) {
-        container.innerHTML = "<p>Your cart is empty.</p>";
-        subtotalEl.textContent = "0.00";
-        shippingEl.textContent = "0.00";
-        totalEl.textContent = "0.00";
-        document.getElementById("output-section").classList.add("hidden");
-        return;
+      container.innerHTML = "Your cart is empty.";
+      subtotalEl.textContent = "0.00";
+      shippingEl.textContent = "0.00";
+      totalEl.textContent = "0.00";
+      document.getElementById("output-section").classList.add("hidden");
+      return;
       }
-
       let subtotal = 0;
       container.innerHTML = cart.map(function(item) {
-        const lineTotal = item.price * item.qty;
-        subtotal += lineTotal;
-        return '<div class="cart-item">' +
-          '<div><strong>' + item.name + '</strong> ($' + item.price.toFixed(2) + ' each)</div>' +
-          '<div class="cart-controls">' +
-          '<button type="button" class="secondary qty-btn" onclick="changeQty(' + item.id + ', -1)">-</button>' +
-          '<span style="min-width: 24px; text-align: center;">' + item.qty + '</span>' +
-          '<button type="button" class="secondary qty-btn" onclick="changeQty(' + item.id + ', 1)">+</button>' +
-          '<span style="min-width: 75px; text-align: right; margin: 0 0.5rem;">$' + lineTotal.toFixed(2) + '</span>' +
-          '<button type="button" class="danger qty-btn" onclick="removeItem(' + item.id + ')">Remove</button>' +
-          '</div></div>';
+      const lineTotal = item.price * item.qty;
+      subtotal += lineTotal;
+      return '' +
+      '' + item.name + ' ($' + item.price.toFixed(2) + ' each)' +
+      '' +
+      '-' +
+      '' + item.qty + '' +
+      '+' +
+      '$' + lineTotal.toFixed(2) + '' +
+      'Remove' +
+      '';
       }).join("");
-
       const total = subtotal + flatShippingRate;
       subtotalEl.textContent = subtotal.toFixed(2);
       shippingEl.textContent = flatShippingRate.toFixed(2);
       totalEl.textContent = total.toFixed(2);
-    }
-
-    function validateForm() {
+      }
+      function validateForm() {
       const fields = [
-        { id: "cust-name", label: "Full Name" },
-        { id: "cust-email", label: "Email Address" },
-        { id: "cust-address", label: "Street Address" },
-        { id: "cust-city", label: "City" },
-        { id: "cust-state", label: "State" },
-        { id: "cust-zip", label: "Zip Code" },
-        { id: "cust-payment", label: "Payment Method" }
+      { id: "cust-name", label: "Full Name" },
+      { id: "cust-email", label: "Email Address" },
+      { id: "cust-address", label: "Street Address" },
+      { id: "cust-city", label: "City" },
+      { id: "cust-state", label: "State" },
+      { id: "cust-zip", label: "Zip Code" },
+      { id: "cust-payment", label: "Payment Method" }
       ];
-
       let missing = [];
       const errorBanner = document.getElementById("form-error-msg");
-
       fields.forEach(function(f) {
-        const el = document.getElementById(f.id);
-        const val = el.value.trim();
-        if (!val) {
-          el.classList.add("input-error");
-          missing.push(f.label);
-        } else if (f.id === "cust-email" && (!val.includes("@") || !val.includes("."))) {
-          el.classList.add("input-error");
-          missing.push("Valid Email Address");
-        } else {
-          el.classList.remove("input-error");
-        }
-      });
-
-      if (missing.length > 0) {
-        errorBanner.textContent = "Please complete all required fields: " + missing.join(", ") + ".";
-        errorBanner.classList.remove("hidden");
-        document.getElementById("output-section").classList.add("hidden");
-        return false;
+      const el = document.getElementById(f.id);
+      const val = el.value.trim();
+      if (!val) {
+      el.classList.add("input-error");
+      missing.push(f.label);
+      } else if (f.id === "cust-email" && (!val.includes("@") || !val.includes("."))) {
+      el.classList.add("input-error");
+      missing.push("Valid Email Address");
+      } else {
+      el.classList.remove("input-error");
       }
-
+      });
+      if (missing.length > 0) {
+      errorBanner.textContent = "Please complete all required fields: " + missing.join(", ") + ".";
+      errorBanner.classList.remove("hidden");
+      document.getElementById("output-section").classList.add("hidden");
+      return false;
+      }
       errorBanner.classList.add("hidden");
       return true;
-    }
-
-    function generateOrder() {
+      }
+      function mapPaymentCode(selection) {
+      const map = {
+      "Bitcoin": "BTC",
+      "Ethereum": "ETH",
+      "XMR": "XMR",
+      "Litecoin": "LTC",
+      "TRX": "TRX",
+      "USDT-TRC20": "USDT_TRON"
+      };
+      return map[selection] || "";
+      }
+      function generateOrder() {
       if (cart.length === 0) {
-        alert("Please add at least one item to your cart first.");
-        return;
+      alert("Please add at least one item to your cart first.");
+      return;
       }
       if (!validateForm()) return;
-
       currentOrderId = createOrderNumber();
       document.getElementById("display-order-id").textContent = currentOrderId;
-
       const name = document.getElementById("cust-name").value.trim();
       const email = document.getElementById("cust-email").value.trim();
       const address = document.getElementById("cust-address").value.trim();
@@ -322,60 +322,93 @@
       const state = document.getElementById("cust-state").value.trim();
       const zip = document.getElementById("cust-zip").value.trim();
       const payment = document.getElementById("cust-payment").value;
-
       let subtotal = 0;
+      let compactItems = [];
       let lines = [
-        "NEW ORDER REQUEST",
-        "Order Number: " + currentOrderId,
-        "-------------------------",
-        "Name: " + name,
-        "Email: " + email,
-        "Address: " + address,
-        "City/State/Zip: " + city + ", " + state + " " + zip,
-        "Payment Method: " + payment,
-        "-------------------------",
-        "ITEMS:"
+      "NEW ORDER REQUEST",
+      "Order Number: " + currentOrderId,
+      "-------------------------",
+      "Name: " + name,
+      "Email: " + email,
+      "Address: " + address,
+      "City/State/Zip: " + city + ", " + state + " " + zip,
+      "Payment Method: " + payment,
+      "-------------------------",
+      "ITEMS:"
       ];
-
       cart.forEach(function(item) {
-        const lineTotal = item.price * item.qty;
-        subtotal += lineTotal;
-        lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
+      const lineTotal = item.price * item.qty;
+      subtotal += lineTotal;
+      lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
+      compactItems.push(item.qty + "x " + item.name);
       });
-
       const total = subtotal + flatShippingRate;
       lines.push("-------------------------");
       lines.push("Subtotal: $" + subtotal.toFixed(2));
       lines.push("Shipping (Flat Rate): $" + flatShippingRate.toFixed(2));
       lines.push("ORDER TOTAL: $" + total.toFixed(2));
-
       document.getElementById("order-text").value = lines.join("\n");
+      // Populate hidden BTCPay form fields
+      const checkoutSummary = currentOrderId + " | Items: " + compactItems.join(", ") + " | Ship to: " + name + ", " + address + ", " + city + ", " + state + " " + zip;
+      document.getElementById("btcpay-form").action = btcPayUrl + "/api/v1/invoices";
+      document.getElementById("btcpay-store-id").value = btcPayStoreId;
+      document.getElementById("btcpay-price").value = total.toFixed(2);
+      document.getElementById("btcpay-order-id").value = currentOrderId;
+      document.getElementById("btcpay-buyer-email").value = email;
+      document.getElementById("btcpay-checkout-desc").value = checkoutSummary;
+      document.getElementById("btcpay-payment-method").value = mapPaymentCode(payment);
       document.getElementById("output-section").classList.remove("hidden");
-    }
-
-    function sendViaEmail() {
-      const orderBody = document.getElementById("order-text").value;
-      const customerName = document.getElementById("cust-name").value.trim();
-      const subject = encodeURIComponent("Order " + currentOrderId + " from " + customerName);
-      const body = encodeURIComponent(orderBody);
-      window.location.href = "mailto:" + storeEmail + "?subject=" + subject + "&body=" + body;
-    }
-
-    function copyText() {
+      }
+      function triggerBtcPay() {
+      const form = document.getElementById("btcpay-form");
+      const payBtn = document.getElementById("pay-now-btn");
+      if (btcPayStoreId === "YOUR_STORE_ID" || btcPayUrl.includes("YOUR-BTCPAY-DOMAIN")) {
+      alert("BTCPay Server URL and Store ID have not been configured yet.");
+      return;
+      }
+      payBtn.disabled = true;
+      payBtn.textContent = "Opening Invoice...";
+      const formData = new FormData(form);
+      fetch(form.action, {
+      method: "POST",
+      body: formData
+      })
+      .then(function(response) {
+      if (!response.ok) throw new Error("Failed to create BTCPay invoice");
+      return response.json();
+      })
+      .then(function(data) {
+      if (window.btcpay && data.invoiceId) {
+      window.btcpay.showInvoice(data.invoiceId);
+      } else if (data.url) {
+      window.open(data.url, "_blank");
+      }
+      })
+      .catch(function(err) {
+      console.error(err);
+      // Fallback to standard form submission if CORS blocks fetch
+      form.querySelector('input[name="jsonResponse"]').value = "false";
+      form.submit();
+      })
+      .finally(function() {
+      payBtn.disabled = false;
+      payBtn.textContent = "Pay Now";
+      });
+      }
+      function copyText() {
       const box = document.getElementById("order-text");
       box.select();
       navigator.clipboard.writeText(box.value);
-      alert("Order " + currentOrderId + " copied! Paste it into an email to " + storeEmail);
-    }
-
-    function clearCart() {
+      alert("Order " + currentOrderId + " copied to clipboard!");
+      }
+      function clearCart() {
       cart = [];
       currentOrderId = "";
       updateCart();
       document.getElementById("form-error-msg").classList.add("hidden");
-    }
-
-    renderProducts();
+      }
+      renderProducts(); 
   </script>
 </body>
 </html>
+
