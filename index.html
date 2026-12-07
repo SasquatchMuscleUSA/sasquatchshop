@@ -23,8 +23,8 @@
     .old-price { color: #8c959f; text-decoration: line-through; font-weight: normal; margin-left: 0.4rem; font-size: 0.95rem; }
     .product-desc { margin: 0.25rem 0 0.75rem 0; color: #b0b8c0; font-size: 0.9rem; }
     button { background: #593210; color: white; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-right: 0.5rem; margin-top: 0.5rem; }
-    button:disabled {background-color: #555555; color: #999999; cursor: not-allowed; opacity: 0.65; }
-    button:disabled:hover {background-color: #555555; }
+    button:disabled { background-color: #555555; color: #999999; cursor: not-allowed; opacity: 0.65; }
+    button:disabled:hover { background-color: #555555; }
     button:hover { background: #0550ae; }
     button.secondary { background: #6e7781; }
     button.secondary:hover { background: #0550ae; }
@@ -152,9 +152,9 @@
   </div>
 
   <script>
-    // ==========================================================================================================
+    // ==========================================
     // BTCPAY SERVER CONFIGURATION (UPDATE THESE)
-    // ==========================================================================================================
+    // ==========================================
     const btcPayUrl = "https://YOUR-BTCPAY-DOMAIN.COM";
     const btcPayStoreId = "YOUR_STORE_ID";
     // ==========================================
@@ -188,22 +188,52 @@
       function renderProducts() {
       const list = document.getElementById("product-list");
       if (!list) return;
-      let html = "";
+      list.innerHTML = "";
       for (let i = 0; i < products.length; i++) {
       const p = products[i];
-      const imgHtml = p.image ? '' : "";
-      const oldPriceHtml = p.oldPrice ? '$' + Number(p.oldPrice).toFixed(2) + '' : "";
-      const isAvailable = p.inStock !== false;
-      const disabledAttr = isAvailable ? '' : ' disabled';
-      const btnText = isAvailable ? 'Add to Cart' : 'Out of Stock';
-      html += '' +
-      '' + imgHtml + '' + p.name + '' +
-      '' + p.desc + '' +
-      '$' + Number(p.price).toFixed(2) + '' + oldPriceHtml + '' +
-      '<button type="button" onclick="addToCart(' + p.id + ')"' + disabledAttr + '>' + btnText + '' +
-      '';
+      const card = document.createElement("div");
+      card.className = "card";
+      const topDiv = document.createElement("div");
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "product-header";
+      if (p.image) {
+      const img = document.createElement("img");
+      img.src = p.image;
+      img.alt = p.name;
+      img.className = "product-thumb";
+      headerDiv.appendChild(img);
       }
-      list.innerHTML = html;
+      const title = document.createElement("h3");
+      title.textContent = p.name;
+      headerDiv.appendChild(title);
+      const desc = document.createElement("p");
+      desc.className = "product-desc";
+      desc.textContent = p.desc;
+      topDiv.appendChild(headerDiv);
+      topDiv.appendChild(desc);
+      const bottomDiv = document.createElement("div");
+      const priceP = document.createElement("p");
+      const strongPrice = document.createElement("strong");
+      strongPrice.textContent = "$" + Number(p.price).toFixed(2);
+      priceP.appendChild(strongPrice);
+      if (p.oldPrice) {
+      const oldSpan = document.createElement("span");
+      oldSpan.className = "old-price";
+      oldSpan.textContent = "$" + Number(p.oldPrice).toFixed(2);
+      priceP.appendChild(oldSpan);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isAvailable = p.inStock !== false;
+      btn.disabled = !isAvailable;
+      btn.textContent = isAvailable ? "Add to Cart" : "Out of Stock";
+      btn.addEventListener("click", function() { addToCart(p.id); });
+      bottomDiv.appendChild(priceP);
+      bottomDiv.appendChild(btn);
+      card.appendChild(topDiv);
+      card.appendChild(bottomDiv);
+      list.appendChild(card);
+      }
       }
       function addToCart(id) {
       const product = products.find(function(p) { return p.id === id; });
@@ -235,8 +265,11 @@
       const subtotalEl = document.getElementById("cart-subtotal");
       const shippingEl = document.getElementById("cart-shipping");
       const totalEl = document.getElementById("cart-total");
+      container.innerHTML = "";
       if (cart.length === 0) {
-      container.innerHTML = "Your cart is empty.";
+      const emptyP = document.createElement("p");
+      emptyP.textContent = "Your cart is empty.";
+      container.appendChild(emptyP);
       subtotalEl.textContent = "0.00";
       shippingEl.textContent = "0.00";
       totalEl.textContent = "0.00";
@@ -244,19 +277,51 @@
       return;
       }
       let subtotal = 0;
-      container.innerHTML = cart.map(function(item) {
+      cart.forEach(function(item) {
       const lineTotal = item.price * item.qty;
       subtotal += lineTotal;
-      return '' +
-      '' + item.name + ' ($' + item.price.toFixed(2) + ' each)' +
-      '' +
-      '-' +
-      '' + item.qty + '' +
-      '+' +
-      '$' + lineTotal.toFixed(2) + '' +
-      'Remove' +
-      '';
-      }).join("");
+      const row = document.createElement("div");
+      row.className = "cart-item";
+      const infoDiv = document.createElement("div");
+      const strongName = document.createElement("strong");
+      strongName.textContent = item.name;
+      infoDiv.appendChild(strongName);
+      infoDiv.appendChild(document.createTextNode(" ($" + item.price.toFixed(2) + " each)"));
+      const controlsDiv = document.createElement("div");
+      controlsDiv.className = "cart-controls";
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "secondary qty-btn";
+      minusBtn.textContent = "-";
+      minusBtn.addEventListener("click", function() { changeQty(item.id, -1); });
+      const qtySpan = document.createElement("span");
+      qtySpan.style.minWidth = "24px";
+      qtySpan.style.textAlign = "center";
+      qtySpan.textContent = item.qty;
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "secondary qty-btn";
+      plusBtn.textContent = "+";
+      plusBtn.addEventListener("click", function() { changeQty(item.id, 1); });
+      const lineTotalSpan = document.createElement("span");
+      lineTotalSpan.style.minWidth = "75px";
+      lineTotalSpan.style.textAlign = "right";
+      lineTotalSpan.style.margin = "0 0.5rem";
+      lineTotalSpan.textContent = "$" + lineTotal.toFixed(2);
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "danger qty-btn";
+      removeBtn.textContent = "Remove";
+      removeBtn.addEventListener("click", function() { removeItem(item.id); });
+      controlsDiv.appendChild(minusBtn);
+      controlsDiv.appendChild(qtySpan);
+      controlsDiv.appendChild(plusBtn);
+      controlsDiv.appendChild(lineTotalSpan);
+      controlsDiv.appendChild(removeBtn);
+      row.appendChild(infoDiv);
+      row.appendChild(controlsDiv);
+      container.appendChild(row);
+      });
       const total = subtotal + flatShippingRate;
       subtotalEl.textContent = subtotal.toFixed(2);
       shippingEl.textContent = flatShippingRate.toFixed(2);
@@ -408,6 +473,7 @@
       document.getElementById("form-error-msg").classList.add("hidden");
       }
       renderProducts();
+
       </script>
 </body>
 </html>
