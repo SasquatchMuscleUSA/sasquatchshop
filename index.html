@@ -45,6 +45,7 @@
     .cart-controls { display: flex; align-items: center; }
     .totals-box { margin-top: 1rem; padding-top: 0.5rem; }
     .totals-row { display: flex; justify-content: space-between; margin: 0.3rem 0; }
+    .discount-row { color: #4ade80; font-weight: 600; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
     .form-grid input, .form-grid select { width: 100%; padding: 0.55rem; border: 1px solid #A7ADB3; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; background: white; color: #222; }
     .form-grid input.input-error, .form-grid select.input-error { border: 2px solid #cf222e; background: #fff8f8; }
@@ -89,6 +90,10 @@
       <div class="totals-row">
         <span>Subtotal:</span>
         <span>$<span id="cart-subtotal">0.00</span></span>
+      </div>
+      <div class="totals-row discount-row hidden" id="discount-row">
+        <span>Bulk Discount:</span>
+        <span>-$<span id="cart-discount">0.00</span></span>
       </div>
       <div class="totals-row">
         <span>Flat-Rate Shipping:</span>
@@ -178,6 +183,12 @@
       ];
       let cart = [];
       let currentOrderId = "";
+      function getBulkDiscount(subtotal) {
+      if (subtotal >= 2000) return 200.00;
+      if (subtotal >= 1500) return 150.00;
+      if (subtotal >= 1000) return 100.00;
+      return 0.00;
+      }
       function createOrderNumber() {
       const now = new Date();
       const year = now.getFullYear();
@@ -264,6 +275,8 @@
       function updateCart() {
       const container = document.getElementById("cart-items");
       const subtotalEl = document.getElementById("cart-subtotal");
+      const discountRow = document.getElementById("discount-row");
+      const discountEl = document.getElementById("cart-discount");
       const shippingEl = document.getElementById("cart-shipping");
       const totalEl = document.getElementById("cart-total");
       container.innerHTML = "";
@@ -272,6 +285,8 @@
       emptyP.textContent = "Your cart is empty.";
       container.appendChild(emptyP);
       subtotalEl.textContent = "0.00";
+      discountEl.textContent = "0.00";
+      discountRow.classList.add("hidden");
       shippingEl.textContent = "0.00";
       totalEl.textContent = "0.00";
       document.getElementById("output-section").classList.add("hidden");
@@ -323,7 +338,15 @@
       row.appendChild(controlsDiv);
       container.appendChild(row);
       });
-      const total = subtotal + flatShippingRate;
+      const discount = getBulkDiscount(subtotal);
+      if (discount > 0) {
+      discountEl.textContent = discount.toFixed(2);
+      discountRow.classList.remove("hidden");
+      } else {
+      discountEl.textContent = "0.00";
+      discountRow.classList.add("hidden");
+      }
+      const total = subtotal - discount + flatShippingRate;
       subtotalEl.textContent = subtotal.toFixed(2);
       shippingEl.textContent = flatShippingRate.toFixed(2);
       totalEl.textContent = total.toFixed(2);
@@ -408,9 +431,13 @@
       lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
       compactItems.push(item.qty + "x " + item.name);
       });
-      const total = subtotal + flatShippingRate;
+      const discount = getBulkDiscount(subtotal);
+      const total = subtotal - discount + flatShippingRate;
       lines.push("-------------------------");
       lines.push("Subtotal: $" + subtotal.toFixed(2));
+      if (discount > 0) {
+      lines.push("Bulk Discount: -$" + discount.toFixed(2));
+      }
       lines.push("Shipping (Flat Rate): $" + flatShippingRate.toFixed(2));
       lines.push("ORDER TOTAL: $" + total.toFixed(2));
       document.getElementById("order-text").value = lines.join("\n");
@@ -475,6 +502,6 @@
       }
       renderProducts();
 
-      </script>
+       </script>
 </body>
 </html>
