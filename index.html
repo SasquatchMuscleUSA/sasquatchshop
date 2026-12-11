@@ -41,6 +41,7 @@
       animation: pulseFlash 2s infinite ease-in-out;
     }
     .cart-box { background: #0E2407; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1.5rem; }
+    .promo-progress { background: #163020; border: 1px solid #4ade80; color: #ffea00; padding: 0.65rem 0.9rem; border-radius: 6px; font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #2b4522; gap: 0.5rem; flex-wrap: wrap; }
     .cart-controls { display: flex; align-items: center; }
     .totals-box { margin-top: 1rem; padding-top: 0.5rem; }
@@ -84,6 +85,7 @@
 
   <div class="cart-box">
     <h2>Your Cart</h2>
+    <div id="promo-progress" class="promo-progress">Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!</div>
     <div id="cart-items"><p>Your cart is empty.</p></div>
 
     <div class="totals-box">
@@ -189,6 +191,24 @@
       if (subtotal >= 1000) return 100.00;
       return 0.00;
       }
+      function updatePromoProgress(subtotal) {
+      const progressEl = document.getElementById("promo-progress");
+      if (!progressEl) return;
+      if (subtotal === 0) {
+      progressEl.textContent = "Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!";
+      } else if (subtotal < 1000) {
+      const needed = (1000 - subtotal).toFixed(2);
+      progressEl.textContent = "Add $" + needed + " more to unlock $100.00 off your order!";
+      } else if (subtotal < 1500) {
+      const needed = (1500 - subtotal).toFixed(2);
+      progressEl.textContent = "You unlocked $100.00 off! Add $" + needed + " more to upgrade to $150.00 off!";
+      } else if (subtotal < 2000) {
+      const needed = (2000 - subtotal).toFixed(2);
+      progressEl.textContent = "You unlocked $150.00 off! Add $" + needed + " more to upgrade to $200.00 off!";
+      } else {
+      progressEl.textContent = "Max Bulk Discount Unlocked: You're saving $200.00 on this order!";
+      }
+      }
       function createOrderNumber() {
       const now = new Date();
       const year = now.getFullYear();
@@ -289,6 +309,7 @@
       discountRow.classList.add("hidden");
       shippingEl.textContent = "0.00";
       totalEl.textContent = "0.00";
+      updatePromoProgress(0);
       document.getElementById("output-section").classList.add("hidden");
       return;
       }
@@ -338,6 +359,7 @@
       row.appendChild(controlsDiv);
       container.appendChild(row);
       });
+      updatePromoProgress(subtotal);
       const discount = getBulkDiscount(subtotal);
       if (discount > 0) {
       discountEl.textContent = discount.toFixed(2);
@@ -501,7 +523,3 @@
       document.getElementById("form-error-msg").classList.add("hidden");
       }
       renderProducts();
-
-       </script>
-</body>
-</html>
