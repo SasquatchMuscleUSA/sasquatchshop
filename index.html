@@ -17,9 +17,18 @@
     .promo-subheader { display: inline-block; background-color: #163020; color: #ffea00; font-size: 1.1rem; font-weight: 700; padding: 0.45rem 0.9rem; border-radius: 6px; margin-top: -0.5rem; margin-bottom: 1.5rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .card { background: #262B27; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .product-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .product-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
     .product-header h3 { margin: 0; font-size: 1.05rem; }
-    .product-thumb { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; border: 1px solid #e1e4e8; background: #f6f8fa; flex-shrink: 0; }
+    .product-thumbs { display: flex; gap: 0.5rem; }
+    .product-thumb { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; border: 1px solid #e1e4e8; background: #f6f8fa; flex-shrink: 0; cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .product-thumb:hover { transform: scale(1.18); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); z-index: 2; position: relative; }
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
+    .lightbox-overlay.hidden { display: none; }
+    .lightbox-content { background: #16221b; border: 1px solid #c3dcc7; border-radius: 10px; padding: 1rem; max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; position: relative; }
+    .lightbox-img { max-width: 82vw; max-height: 70vh; object-fit: contain; border-radius: 6px; background: #f6f8fa; }
+    .lightbox-caption { color: #ffea00; font-weight: 600; font-size: 0.95rem; text-align: center; }
+    .lightbox-controls { display: flex; gap: 0.5rem; align-items: center; }
+    .lightbox-controls button { margin: 0; }
     .old-price { color: #8c959f; text-decoration: line-through; font-weight: normal; margin-left: 0.4rem; font-size: 0.95rem; }
     .product-desc { margin: 0.25rem 0 0.75rem 0; color: #b0b8c0; font-size: 0.9rem; }
     button { background: #593210; color: white; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-right: 0.5rem; margin-top: 0.5rem; }
@@ -82,6 +91,18 @@
   </div>
 
   <div class="grid" id="product-list"></div>
+
+  <div id="image-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Enlarged product image">
+    <div class="lightbox-content">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-controls">
+        <button type="button" class="secondary" id="lightbox-prev" onclick="stepLightbox(-1)">Prev</button>
+        <button type="button" class="secondary" id="lightbox-next" onclick="stepLightbox(1)">Next</button>
+        <button type="button" class="danger" onclick="closeLightbox()">Close</button>
+      </div>
+    </div>
+  </div>
 
   <div class="cart-box">
     <h2>Your Cart</h2>
@@ -170,129 +191,206 @@
     const flatShippingRate = 20.00;
 
     const products = [
-      { id: 1, image: "SasquatchIconThumbnail.png", name: "Sasquatch Testosterone E", price: 30.00, oldPrice: 35.00, desc: "300mg/ml", inStock: true },
-      { id: 4, image: "SasquatchIconThumbnail.png", name: "Sasquatch Testosterone C", price: 35.00, oldPrice: 40.00, desc: "250mg/ml", inStock: true },
-      { id: 7, image: "SasquatchIconThumbnail.png", name: "Sasquatch Testosterone P", price: 25.00, oldPrice: 30.00, desc: "100mg/ml", inStock: true },
-      { id: 9, image: "SasquatchIconThumbnail.png", name: "Sasquatch Testosterone A", price: 25.00, oldPrice: 30.00, desc: "125mg/ml", inStock: true },
-      { id: 10, image: "SasquatchIconThumbnail.png", name: "Sasquatch Sustanon 250", price: 45.00, oldPrice: 50.00, desc: "250mg/ml", inStock: true },
-      { id: 13, image: "SasquatchIconThumbnail.png", name: "Sasquatch Eq-Boldenone Undecylenate", price: 55.00, oldPrice: 60.00, desc: "300mg/ml", inStock: true },
-      { id: 14, image: "SasquatchIconThumbnail.png", name: "Sasquatch Nandrolone Decanoate (DECA)", price: 55.00, oldPrice: 60.00, desc: "200mg/ml", inStock: true },
-      { id: 15, image: "SasquatchIconThumbnail.png", name: "Sasquatch Nandrolone PhenylPropionate (NPP)", price: 45.00, oldPrice: 55.00, desc: "100mg/ml", inStock: false },
-      { id: 17, image: "SasquatchIconThumbnail.png", name: "Sasquatch Trenbolone E", price: 65.00, oldPrice: 70.00, desc: "250mg/ml", inStock: true },
-      { id: 18, image: "SasquatchIconThumbnail.png", name: "Sasquatch Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
-      { id: 20, image: "SasquatchIconThumbnail.png", name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
-      { id: 21, image: "SasquatchIconThumbnail.png", name: "Sasquatch Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
-      ];
-      let cart = [];
-      let currentOrderId = "";
-      function getBulkDiscount(subtotal) {
+      { id: 1, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Testosterone E", price: 30.00, oldPrice: 35.00, desc: "300mg/ml", inStock: true },
+      { id: 4, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Testosterone C", price: 35.00, oldPrice: 40.00, desc: "250mg/ml", inStock: true },
+      { id: 7, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Testosterone P", price: 25.00, oldPrice: 30.00, desc: "100mg/ml", inStock: true },
+      { id: 9, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Testosterone A", price: 25.00, oldPrice: 30.00, desc: "125mg/ml", inStock: true },
+      { id: 10, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Sustanon 250", price: 45.00, oldPrice: 50.00, desc: "250mg/ml", inStock: true },
+      { id: 13, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Eq-Boldenone Undecylenate", price: 55.00, oldPrice: 60.00, desc: "300mg/ml", inStock: true },
+      { id: 14, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Nandrolone Decanoate (DECA)", price: 55.00, oldPrice: 60.00, desc: "200mg/ml", inStock: true },
+      { id: 15, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Nandrolone PhenylPropionate (NPP)", price: 45.00, oldPrice: 55.00, desc: "100mg/ml", inStock: false },
+      { id: 17, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Trenbolone E", price: 65.00, oldPrice: 70.00, desc: "250mg/ml", inStock: true },
+      { id: 18, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
+      { id: 20, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
+      { id: 21, images: ["SasquatchIconThumbnail.png", "SasquatchIconThumbnail.png"], name: "Sasquatch Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
+    ];
+
+    let cart = [];
+    let currentOrderId = "";
+    let lightboxImages = [];
+    let lightboxTitle = "";
+    let lightboxIndex = 0;
+
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length > 0) {
+        return product.images.slice(0, 2);
+      }
+      if (product.image) {
+        return [product.image];
+      }
+      return [];
+    }
+
+    function openLightbox(product, index) {
+      const imgs = getProductImages(product);
+      if (imgs.length === 0) return;
+      lightboxImages = imgs;
+      lightboxTitle = product.name;
+      lightboxIndex = index;
+      updateLightboxView();
+      document.getElementById("image-lightbox").classList.remove("hidden");
+    }
+
+    function updateLightboxView() {
+      const imgEl = document.getElementById("lightbox-img");
+      const captionEl = document.getElementById("lightbox-caption");
+      const prevBtn = document.getElementById("lightbox-prev");
+      const nextBtn = document.getElementById("lightbox-next");
+      imgEl.src = lightboxImages[lightboxIndex];
+      imgEl.alt = lightboxTitle + " - Image " + (lightboxIndex + 1);
+      captionEl.textContent = lightboxTitle + " (" + (lightboxIndex + 1) + " of " + lightboxImages.length + ")";
+      const multiple = lightboxImages.length > 1;
+      prevBtn.style.display = multiple ? "inline-block" : "none";
+      nextBtn.style.display = multiple ? "inline-block" : "none";
+    }
+
+    function stepLightbox(delta) {
+      if (lightboxImages.length <= 1) return;
+      lightboxIndex = (lightboxIndex + delta + lightboxImages.length) % lightboxImages.length;
+      updateLightboxView();
+    }
+
+    function closeLightbox() {
+      document.getElementById("image-lightbox").classList.add("hidden");
+    }
+
+    document.getElementById("image-lightbox").addEventListener("click", function(event) {
+      if (event.target === this) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      const overlay = document.getElementById("image-lightbox");
+      if (overlay.classList.contains("hidden")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") stepLightbox(-1);
+      if (event.key === "ArrowRight") stepLightbox(1);
+    });
+
+    function getBulkDiscount(subtotal) {
       if (subtotal >= 2000) return 200.00;
       if (subtotal >= 1500) return 150.00;
       if (subtotal >= 1000) return 100.00;
       return 0.00;
-      }
-      function updatePromoProgress(subtotal) {
+    }
+
+    function updatePromoProgress(subtotal) {
       const progressEl = document.getElementById("promo-progress");
       if (!progressEl) return;
       if (subtotal === 0) {
-      progressEl.textContent = "Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!";
+        progressEl.textContent = "Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!";
       } else if (subtotal < 1000) {
-      const needed = (1000 - subtotal).toFixed(2);
-      progressEl.textContent = "Add $" + needed + " more to unlock $100.00 off your order!";
+        const needed = (1000 - subtotal).toFixed(2);
+        progressEl.textContent = "Add $" + needed + " more to unlock $100.00 off your order!";
       } else if (subtotal < 1500) {
-      const needed = (1500 - subtotal).toFixed(2);
-      progressEl.textContent = "You unlocked $100.00 off! Add $" + needed + " more to upgrade to $150.00 off!";
+        const needed = (1500 - subtotal).toFixed(2);
+        progressEl.textContent = "You unlocked $100.00 off! Add $" + needed + " more to upgrade to $150.00 off!";
       } else if (subtotal < 2000) {
-      const needed = (2000 - subtotal).toFixed(2);
-      progressEl.textContent = "You unlocked $150.00 off! Add $" + needed + " more to upgrade to $200.00 off!";
+        const needed = (2000 - subtotal).toFixed(2);
+        progressEl.textContent = "You unlocked $150.00 off! Add $" + needed + " more to upgrade to $200.00 off!";
       } else {
-      progressEl.textContent = "Max Bulk Discount Unlocked: You're saving $200.00 on this order!";
+        progressEl.textContent = "Max Bulk Discount Unlocked: You're saving $200.00 on this order!";
       }
-      }
-      function createOrderNumber() {
+    }
+
+    function createOrderNumber() {
       const now = new Date();
       const year = now.getFullYear();
       const month = String(now.getMonth() + 1).padStart(2, "0");
       const day = String(now.getDate()).padStart(2, "0");
       const randomPart = Math.floor(1000 + Math.random() * 9000);
       return "ORD-" + year + month + day + "-" + randomPart;
-      }
-      function renderProducts() {
+    }
+
+    function renderProducts() {
       const list = document.getElementById("product-list");
       if (!list) return;
       list.innerHTML = "";
       for (let i = 0; i < products.length; i++) {
-      const p = products[i];
-      const card = document.createElement("div");
-      card.className = "card";
-      const topDiv = document.createElement("div");
-      const headerDiv = document.createElement("div");
-      headerDiv.className = "product-header";
-      if (p.image) {
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.name;
-      img.className = "product-thumb";
-      headerDiv.appendChild(img);
+        const p = products[i];
+        const card = document.createElement("div");
+        card.className = "card";
+        const topDiv = document.createElement("div");
+        const headerDiv = document.createElement("div");
+        headerDiv.className = "product-header";
+        const imgs = getProductImages(p);
+        if (imgs.length > 0) {
+          const thumbsDiv = document.createElement("div");
+          thumbsDiv.className = "product-thumbs";
+          imgs.forEach(function(src, idx) {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = p.name + " - Image " + (idx + 1);
+            img.title = "Click to enlarge";
+            img.className = "product-thumb";
+            img.addEventListener("click", function() { openLightbox(p, idx); });
+            thumbsDiv.appendChild(img);
+          });
+          headerDiv.appendChild(thumbsDiv);
+        }
+        const title = document.createElement("h3");
+        title.textContent = p.name;
+        headerDiv.appendChild(title);
+        const desc = document.createElement("p");
+        desc.className = "product-desc";
+        desc.textContent = p.desc;
+        topDiv.appendChild(headerDiv);
+        topDiv.appendChild(desc);
+        const bottomDiv = document.createElement("div");
+        const priceP = document.createElement("p");
+        const strongPrice = document.createElement("strong");
+        strongPrice.textContent = "$" + Number(p.price).toFixed(2);
+        priceP.appendChild(strongPrice);
+        if (p.oldPrice) {
+          const oldSpan = document.createElement("span");
+          oldSpan.className = "old-price";
+          oldSpan.textContent = "$" + Number(p.oldPrice).toFixed(2);
+          priceP.appendChild(oldSpan);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isAvailable = p.inStock !== false;
+        btn.disabled = !isAvailable;
+        btn.textContent = isAvailable ? "Add to Cart" : "Out of Stock";
+        btn.addEventListener("click", function() { addToCart(p.id); });
+        bottomDiv.appendChild(priceP);
+        bottomDiv.appendChild(btn);
+        card.appendChild(topDiv);
+        card.appendChild(bottomDiv);
+        list.appendChild(card);
       }
-      const title = document.createElement("h3");
-      title.textContent = p.name;
-      headerDiv.appendChild(title);
-      const desc = document.createElement("p");
-      desc.className = "product-desc";
-      desc.textContent = p.desc;
-      topDiv.appendChild(headerDiv);
-      topDiv.appendChild(desc);
-      const bottomDiv = document.createElement("div");
-      const priceP = document.createElement("p");
-      const strongPrice = document.createElement("strong");
-      strongPrice.textContent = "$" + Number(p.price).toFixed(2);
-      priceP.appendChild(strongPrice);
-      if (p.oldPrice) {
-      const oldSpan = document.createElement("span");
-      oldSpan.className = "old-price";
-      oldSpan.textContent = "$" + Number(p.oldPrice).toFixed(2);
-      priceP.appendChild(oldSpan);
-      }
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const isAvailable = p.inStock !== false;
-      btn.disabled = !isAvailable;
-      btn.textContent = isAvailable ? "Add to Cart" : "Out of Stock";
-      btn.addEventListener("click", function() { addToCart(p.id); });
-      bottomDiv.appendChild(priceP);
-      bottomDiv.appendChild(btn);
-      card.appendChild(topDiv);
-      card.appendChild(bottomDiv);
-      list.appendChild(card);
-      }
-      }
-      function addToCart(id) {
+    }
+
+    function addToCart(id) {
       const product = products.find(function(p) { return p.id === id; });
       if (!product) return;
       const existing = cart.find(function(item) { return item.id === id; });
       if (existing) {
-      existing.qty += 1;
+        existing.qty += 1;
       } else {
-      cart.push({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
+        cart.push({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
       }
       updateCart();
-      }
-      function changeQty(id, delta) {
+    }
+
+    function changeQty(id, delta) {
       const item = cart.find(function(i) { return i.id === id; });
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) {
-      removeItem(id);
+        removeItem(id);
       } else {
-      updateCart();
+        updateCart();
       }
-      }
-      function removeItem(id) {
+    }
+
+    function removeItem(id) {
       cart = cart.filter(function(item) { return item.id !== id; });
       updateCart();
-      }
-      function updateCart() {
+    }
+
+    function updateCart() {
       const container = document.getElementById("cart-items");
       const subtotalEl = document.getElementById("cart-subtotal");
       const discountRow = document.getElementById("discount-row");
@@ -301,127 +399,130 @@
       const totalEl = document.getElementById("cart-total");
       container.innerHTML = "";
       if (cart.length === 0) {
-      const emptyP = document.createElement("p");
-      emptyP.textContent = "Your cart is empty.";
-      container.appendChild(emptyP);
-      subtotalEl.textContent = "0.00";
-      discountEl.textContent = "0.00";
-      discountRow.classList.add("hidden");
-      shippingEl.textContent = "0.00";
-      totalEl.textContent = "0.00";
-      updatePromoProgress(0);
-      document.getElementById("output-section").classList.add("hidden");
-      return;
+        const emptyP = document.createElement("p");
+        emptyP.textContent = "Your cart is empty.";
+        container.appendChild(emptyP);
+        subtotalEl.textContent = "0.00";
+        discountEl.textContent = "0.00";
+        discountRow.classList.add("hidden");
+        shippingEl.textContent = "0.00";
+        totalEl.textContent = "0.00";
+        updatePromoProgress(0);
+        document.getElementById("output-section").classList.add("hidden");
+        return;
       }
       let subtotal = 0;
       cart.forEach(function(item) {
-      const lineTotal = item.price * item.qty;
-      subtotal += lineTotal;
-      const row = document.createElement("div");
-      row.className = "cart-item";
-      const infoDiv = document.createElement("div");
-      const strongName = document.createElement("strong");
-      strongName.textContent = item.name;
-      infoDiv.appendChild(strongName);
-      infoDiv.appendChild(document.createTextNode(" ($" + item.price.toFixed(2) + " each)"));
-      const controlsDiv = document.createElement("div");
-      controlsDiv.className = "cart-controls";
-      const minusBtn = document.createElement("button");
-      minusBtn.type = "button";
-      minusBtn.className = "secondary qty-btn";
-      minusBtn.textContent = "-";
-      minusBtn.addEventListener("click", function() { changeQty(item.id, -1); });
-      const qtySpan = document.createElement("span");
-      qtySpan.style.minWidth = "24px";
-      qtySpan.style.textAlign = "center";
-      qtySpan.textContent = item.qty;
-      const plusBtn = document.createElement("button");
-      plusBtn.type = "button";
-      plusBtn.className = "secondary qty-btn";
-      plusBtn.textContent = "+";
-      plusBtn.addEventListener("click", function() { changeQty(item.id, 1); });
-      const lineTotalSpan = document.createElement("span");
-      lineTotalSpan.style.minWidth = "75px";
-      lineTotalSpan.style.textAlign = "right";
-      lineTotalSpan.style.margin = "0 0.5rem";
-      lineTotalSpan.textContent = "$" + lineTotal.toFixed(2);
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "danger qty-btn";
-      removeBtn.textContent = "Remove";
-      removeBtn.addEventListener("click", function() { removeItem(item.id); });
-      controlsDiv.appendChild(minusBtn);
-      controlsDiv.appendChild(qtySpan);
-      controlsDiv.appendChild(plusBtn);
-      controlsDiv.appendChild(lineTotalSpan);
-      controlsDiv.appendChild(removeBtn);
-      row.appendChild(infoDiv);
-      row.appendChild(controlsDiv);
-      container.appendChild(row);
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        const infoDiv = document.createElement("div");
+        const strongName = document.createElement("strong");
+        strongName.textContent = item.name;
+        infoDiv.appendChild(strongName);
+        infoDiv.appendChild(document.createTextNode(" ($" + item.price.toFixed(2) + " each)"));
+        const controlsDiv = document.createElement("div");
+        controlsDiv.className = "cart-controls";
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "secondary qty-btn";
+        minusBtn.textContent = "-";
+        minusBtn.addEventListener("click", function() { changeQty(item.id, -1); });
+        const qtySpan = document.createElement("span");
+        qtySpan.style.minWidth = "24px";
+        qtySpan.style.textAlign = "center";
+        qtySpan.textContent = item.qty;
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "secondary qty-btn";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", function() { changeQty(item.id, 1); });
+        const lineTotalSpan = document.createElement("span");
+        lineTotalSpan.style.minWidth = "75px";
+        lineTotalSpan.style.textAlign = "right";
+        lineTotalSpan.style.margin = "0 0.5rem";
+        lineTotalSpan.textContent = "$" + lineTotal.toFixed(2);
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "danger qty-btn";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", function() { removeItem(item.id); });
+        controlsDiv.appendChild(minusBtn);
+        controlsDiv.appendChild(qtySpan);
+        controlsDiv.appendChild(plusBtn);
+        controlsDiv.appendChild(lineTotalSpan);
+        controlsDiv.appendChild(removeBtn);
+        row.appendChild(infoDiv);
+        row.appendChild(controlsDiv);
+        container.appendChild(row);
       });
       updatePromoProgress(subtotal);
       const discount = getBulkDiscount(subtotal);
       if (discount > 0) {
-      discountEl.textContent = discount.toFixed(2);
-      discountRow.classList.remove("hidden");
+        discountEl.textContent = discount.toFixed(2);
+        discountRow.classList.remove("hidden");
       } else {
-      discountEl.textContent = "0.00";
-      discountRow.classList.add("hidden");
+        discountEl.textContent = "0.00";
+        discountRow.classList.add("hidden");
       }
       const total = subtotal - discount + flatShippingRate;
       subtotalEl.textContent = subtotal.toFixed(2);
       shippingEl.textContent = flatShippingRate.toFixed(2);
       totalEl.textContent = total.toFixed(2);
-      }
-      function validateForm() {
+    }
+
+    function validateForm() {
       const fields = [
-      { id: "cust-name", label: "Full Name" },
-      { id: "cust-email", label: "Email Address" },
-      { id: "cust-address", label: "Street Address" },
-      { id: "cust-city", label: "City" },
-      { id: "cust-state", label: "State" },
-      { id: "cust-zip", label: "Zip Code" },
-      { id: "cust-payment", label: "Payment Method" }
+        { id: "cust-name", label: "Full Name" },
+        { id: "cust-email", label: "Email Address" },
+        { id: "cust-address", label: "Street Address" },
+        { id: "cust-city", label: "City" },
+        { id: "cust-state", label: "State" },
+        { id: "cust-zip", label: "Zip Code" },
+        { id: "cust-payment", label: "Payment Method" }
       ];
       let missing = [];
       const errorBanner = document.getElementById("form-error-msg");
       fields.forEach(function(f) {
-      const el = document.getElementById(f.id);
-      const val = el.value.trim();
-      if (!val) {
-      el.classList.add("input-error");
-      missing.push(f.label);
-      } else if (f.id === "cust-email" && (!val.includes("@") || !val.includes("."))) {
-      el.classList.add("input-error");
-      missing.push("Valid Email Address");
-      } else {
-      el.classList.remove("input-error");
-      }
+        const el = document.getElementById(f.id);
+        const val = el.value.trim();
+        if (!val) {
+          el.classList.add("input-error");
+          missing.push(f.label);
+        } else if (f.id === "cust-email" && (!val.includes("@") || !val.includes("."))) {
+          el.classList.add("input-error");
+          missing.push("Valid Email Address");
+        } else {
+          el.classList.remove("input-error");
+        }
       });
       if (missing.length > 0) {
-      errorBanner.textContent = "Please complete all required fields: " + missing.join(", ") + ".";
-      errorBanner.classList.remove("hidden");
-      document.getElementById("output-section").classList.add("hidden");
-      return false;
+        errorBanner.textContent = "Please complete all required fields: " + missing.join(", ") + ".";
+        errorBanner.classList.remove("hidden");
+        document.getElementById("output-section").classList.add("hidden");
+        return false;
       }
       errorBanner.classList.add("hidden");
       return true;
-      }
-      function mapPaymentCode(selection) {
+    }
+
+    function mapPaymentCode(selection) {
       const map = {
-      "Bitcoin": "BTC",
-      "Ethereum": "ETH",
-      "XMR": "XMR",
-      "Litecoin": "LTC",
-      "TRX": "TRX",
-      "USDT-TRC20": "USDT_TRON"
+        "Bitcoin": "BTC",
+        "Ethereum": "ETH",
+        "XMR": "XMR",
+        "Litecoin": "LTC",
+        "TRX": "TRX",
+        "USDT-TRC20": "USDT_TRON"
       };
       return map[selection] || "";
-      }
-      function generateOrder() {
+    }
+
+    function generateOrder() {
       if (cart.length === 0) {
-      alert("Please add at least one item to your cart first.");
-      return;
+        alert("Please add at least one item to your cart first.");
+        return;
       }
       if (!validateForm()) return;
       currentOrderId = createOrderNumber();
@@ -436,29 +537,29 @@
       let subtotal = 0;
       let compactItems = [];
       let lines = [
-      "NEW ORDER REQUEST",
-      "Order Number: " + currentOrderId,
-      "-------------------------",
-      "Name: " + name,
-      "Email: " + email,
-      "Address: " + address,
-      "City/State/Zip: " + city + ", " + state + " " + zip,
-      "Payment Method: " + payment,
-      "-------------------------",
-      "ITEMS:"
+        "NEW ORDER REQUEST",
+        "Order Number: " + currentOrderId,
+        "-------------------------",
+        "Name: " + name,
+        "Email: " + email,
+        "Address: " + address,
+        "City/State/Zip: " + city + ", " + state + " " + zip,
+        "Payment Method: " + payment,
+        "-------------------------",
+        "ITEMS:"
       ];
       cart.forEach(function(item) {
-      const lineTotal = item.price * item.qty;
-      subtotal += lineTotal;
-      lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
-      compactItems.push(item.qty + "x " + item.name);
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
+        compactItems.push(item.qty + "x " + item.name);
       });
       const discount = getBulkDiscount(subtotal);
       const total = subtotal - discount + flatShippingRate;
       lines.push("-------------------------");
       lines.push("Subtotal: $" + subtotal.toFixed(2));
       if (discount > 0) {
-      lines.push("Bulk Discount: -$" + discount.toFixed(2));
+        lines.push("Bulk Discount: -$" + discount.toFixed(2));
       }
       lines.push("Shipping (Flat Rate): $" + flatShippingRate.toFixed(2));
       lines.push("ORDER TOTAL: $" + total.toFixed(2));
@@ -473,56 +574,60 @@
       document.getElementById("btcpay-checkout-desc").value = checkoutSummary;
       document.getElementById("btcpay-payment-method").value = mapPaymentCode(payment);
       document.getElementById("output-section").classList.remove("hidden");
-      }
-      function triggerBtcPay() {
+    }
+
+    function triggerBtcPay() {
       const form = document.getElementById("btcpay-form");
       const payBtn = document.getElementById("pay-now-btn");
       if (btcPayStoreId === "YOUR_STORE_ID" || btcPayUrl.includes("YOUR-BTCPAY-DOMAIN")) {
-      alert("BTCPay Server URL and Store ID have not been configured yet.");
-      return;
+        alert("BTCPay Server URL and Store ID have not been configured yet.");
+        return;
       }
       payBtn.disabled = true;
       payBtn.textContent = "Opening Invoice...";
       const formData = new FormData(form);
       fetch(form.action, {
-      method: "POST",
-      body: formData
+        method: "POST",
+        body: formData
       })
       .then(function(response) {
-      if (!response.ok) throw new Error("Failed to create BTCPay invoice");
-      return response.json();
+        if (!response.ok) throw new Error("Failed to create BTCPay invoice");
+        return response.json();
       })
       .then(function(data) {
-      if (window.btcpay && data.invoiceId) {
-      window.btcpay.showInvoice(data.invoiceId);
-      } else if (data.url) {
-      window.open(data.url, "_blank");
-      }
+        if (window.btcpay && data.invoiceId) {
+          window.btcpay.showInvoice(data.invoiceId);
+        } else if (data.url) {
+          window.open(data.url, "_blank");
+        }
       })
       .catch(function(err) {
-      console.error(err);
-      // Fallback to standard form submission if CORS blocks fetch
-      form.querySelector('input[name="jsonResponse"]').value = "false";
-      form.submit();
+        console.error(err);
+        // Fallback to standard form submission if CORS blocks fetch
+        form.querySelector('input[name="jsonResponse"]').value = "false";
+        form.submit();
       })
       .finally(function() {
-      payBtn.disabled = false;
-      payBtn.textContent = "Pay Now";
+        payBtn.disabled = false;
+        payBtn.textContent = "Pay Now";
       });
-      }
-      function copyText() {
+    }
+
+    function copyText() {
       const box = document.getElementById("order-text");
       box.select();
       navigator.clipboard.writeText(box.value);
       alert("Order " + currentOrderId + " copied to clipboard!");
-      }
-      function clearCart() {
+    }
+
+    function clearCart() {
       cart = [];
       currentOrderId = "";
       updateCart();
       document.getElementById("form-error-msg").classList.add("hidden");
-      }
-      renderProducts();
-       </script>
+    }
+
+    renderProducts();
+  </script>
 </body>
 </html>
