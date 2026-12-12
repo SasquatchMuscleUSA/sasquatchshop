@@ -33,7 +33,6 @@
 
     /* Nested List inside Column 2 */
     .coa-sublist { list-style: none; padding: 0; margin: 0; }
-    .coa-sublist { list-style: none; padding: 0; margin: 0; }
     .coa-subitem { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: nowrap; }
     .coa-subitem:last-child { border-bottom: none; }
     .coa-subitem > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
@@ -51,10 +50,9 @@
     .lightbox-caption { color: #ffea00; font-weight: 600; margin-top: 0.75rem; font-size: 1.05rem; }
     .lightbox-close { position: absolute; top: -14px; right: -14px; background: #593210; color: #ffffff; border: 1px solid #c3dcc7; border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; line-height: 1; }
     .lightbox-close:hover { background: #0550ae; }
-      @media (max-width: 520px) {
-    .coa-subitem { flex-wrap: wrap; }
+    @media (max-width: 520px) {
+      .coa-subitem { flex-wrap: wrap; }
     }
-
   </style>
 </head>
 <body>
@@ -102,70 +100,70 @@
  <script>
     const productGroups = [
       {
-        title: "Sasquatch Eq-Boldenone Undecylenate",
+        title: " Eq-Boldenone Undecylenate",
         images: [],
         coas: [
-          { name: "EQ (300mg/ml)", meta: "Batch #001", url: "https://example.com" }
+          { name: "EQ", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
-        title: "Sasquatch Masteron E",
+        title: " Masteron E",
         images: ["images/maste_a.jpg", "images/maste_b.jpg"],
         coas: [
-          { name: "Masteron E (200mg/ml)", meta: "Batch #001", url: "https://example.com" }
+          { name: "Masteron E", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
-        title: "Sasquatch Nandrolone Decanoate",
+        title: " Nandrolone Decanoate",
         images: ["images/deca_a.jpg", "images/deca_b.jpg"],
         coas: [
-          { name: "Nandrolone Decanoate (200mg/ml)", meta: "Batch #001", url: "https://example.com" }
+          { name: "Nandrolone Decanoate", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
-        title: "Sasquatch Sustanon 250",
+        title: " Sustanon 250",
         images: ["images/sust_a.jpg", "images/sust_b.jpg"],
         coas: [
-          { name: "Sustanon 250 (250mg/ml)", meta: "Batch #A0016-1", url: "https://janoshik.com/tests/56971-Sustanon_250_4DUKUGRKXBVT" }
+          { name: "Sustanon 250", meta: "Batch #A0016-1", url: "https://janoshik.com" }
         ]
       },
       {
-        title: "Sasquatch Testosterone A",
+        title: " Testosterone A",
         images: ["images/testa_a.jpg", "images/testa_b.jpg"],
         coas: [
-          { name: "Testosterone A (125mg/ml)", meta: "Batch #A0009-1", url: "https://janoshik.com/tests/56973-Testosterone_Acetate_HG1PS7SFYPC9" }
+          { name: "Testosterone A", meta: "Batch #A0009-1", url: "https://janoshik.com" }
         ]
       },
       {
-        title: "Sasquatch Testosterone C",
+        title: " Testosterone C",
         images: ["images/testc_a.jpg", "images/testc_b.jpg"],
         coas: [
-          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-1", url: "https://janoshik.com/tests/56974-Testosterone_Cypionate_QTDY44I8FU9Z" },
-          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-2", url: "https://janoshik.com/tests/56975-Testosterone_Cypionate_XY7M24166NT9" },
-          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-3", url: "https://janoshik.com/tests/56976-Testosterone_Cypionate_G49SDAELSI58" }
+          { name: "Testosterone C", meta: "Batch #A0011-1", url: "https://janoshik.com" },
+          { name: "Testosterone C", meta: "Batch #A0011-2", url: "https://janoshik.com" },
+          { name: "Testosterone C", meta: "Batch #A0011-3", url: "https://janoshik.com" }
         ]
       },
       {
-        title: "Sasquatch Testosterone E",
+        title: " Testosterone E",
         images: ["images/teste_a.jpg", "images/teste_b.jpg"],
         coas: [
-          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-1", url: "https://janoshik.com/tests/56977-Testosterone_Enanthate_LKBGYT714AEW" },
-          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-2", url: "https://verify.janoshik.com/tests/56978-Testosterone_Enanthate_BNJ32D1TRHZ6" },
-          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-3", url: "https://janoshik.com/tests/56979-Testosterone_Enanthate_A2CJUKX57B1V" }
+          { name: "Testosterone E, meta: "Batch #A0013-1", url: "https://janoshik.com" },
+          { name: "Testosterone E, meta: "Batch #A0013-2", url: "https://janoshik.com" },
+          { name: "Testosterone E, meta: "Batch #A0013-3", url: "https://janoshik.com" }
         ]
       },
       {
-        title: "Sasquatch Testosterone P",
+        title: " Testosterone P",
         images: ["images/testp_a.jpg", "images/testp_b.jpg"],
         coas: [
-          { name: "Testosterone P (100mg/ml)", meta: "Batch #A0015-1", url: "https://janoshik.com/tests/56972-Testosterone_Propionate_917JP4HMB1HC" }
+          { name: "Testosterone P", meta: "Batch #A0015-1", url: "https://janoshik.com" }
         ]
       },
       {
-        title: "Sasquatch Trenbolone E",
+        title: " Trenbolone E",
         images: ["images/trene_a.jpg", "images/trene_b.jpg"],
         coas: [
-          { name: "Trenbolone E (250mg/ml)", meta: "Batch #A0030-1", url: "https://janoshik.com/tests/56970-Trenbolone_Enanthate_Q8IGSL4J5UZH" }
+          { name: "Trenbolone E", meta: "Batch #A0030-1", url: "https://janoshik.com" }
         ]
       }
     ];
@@ -202,9 +200,9 @@
     }
 
     function clearSearch() {
-    const input = document.getElementById("coa-search");
-    if (input) input.value = "";
-    renderReports();
+      const input = document.getElementById("coa-search");
+      if (input) input.value = "";
+      renderReports();
     }
    
     function renderReports() {
@@ -252,9 +250,14 @@
         const group = filteredGroups[i];
         const tr = document.createElement("tr");
 
-        // Column 1: Multiple pictures with hover pop & click-to-enlarge
+        // Column 1: Title above multiple pictures with hover pop & click-to-enlarge
         const imgTd = document.createElement("td");
         imgTd.className = "coa-img-col";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "coa-product-title";
+        titleDiv.textContent = group.title;
+        imgTd.appendChild(titleDiv);
 
         const imgGroup = document.createElement("div");
         imgGroup.className = "coa-img-group";
@@ -314,7 +317,6 @@
       }
     }
     renderReports();
-
  </script>
 </body>
 </html>
