@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sasquatch Muscle Store</title>
-  <!-- REPLACE WITH YOUR ACTUAL BTCPAY SERVER DOMAIN -->
-  <script src="https://your-btcpay-domain.com"></script>
+  <title>COA &amp; Lab Testing - Sasquatch Muscle</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #9E9D5A; background-color: #02090F; }
     .banner-wrapper { margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid #c3dcc7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); background: #0f2419; }
@@ -14,60 +12,46 @@
     .nav-link { display: inline-block; background: #262B27; color: #9E9D5A; border: 1px solid #c3dcc7; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; }
     .nav-link:hover { background: #593210; color: #ffffff; }
     .nav-link.active { background: #163020; color: #ffea00; border-color: #ffea00; }
-    .promo-subheader { display: inline-block; background-color: #163020; color: #ffea00; font-size: 1.1rem; font-weight: 700; padding: 0.45rem 0.9rem; border-radius: 6px; margin-top: -0.5rem; margin-bottom: 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-    .card { background: #262B27; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .product-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
-    .product-header h3 { margin: 0; font-size: 1.05rem; }
-    .product-thumbs { display: flex; gap: 0.5rem; }
-    .product-thumb { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; border: 1px solid #e1e4e8; background: #262B27; flex-shrink: 0; cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .product-thumb:hover { transform: scale(1.18); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); z-index: 2; position: relative; }
-    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
-    .lightbox-overlay.hidden { display: none; }
-    .lightbox-content { background: #16221b; border: 1px solid #c3dcc7; border-radius: 10px; padding: 1rem; max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; position: relative; }
-    .lightbox-img { max-width: 82vw; max-height: 70vh; object-fit: contain; border-radius: 6px; background: #f6f8fa; }
-    .lightbox-caption { color: #ffea00; font-weight: 600; font-size: 0.95rem; text-align: center; }
-    .lightbox-controls { display: flex; gap: 0.5rem; align-items: center; }
-    .lightbox-controls button { margin: 0; }
-    .old-price { color: #8c959f; text-decoration: line-through; font-weight: normal; margin-left: 0.4rem; font-size: 0.95rem; }
-    .product-desc { margin: 0.25rem 0 0.75rem 0; color: #b0b8c0; font-size: 0.9rem; }
-    button { background: #593210; color: white; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; margin-right: 0.5rem; margin-top: 0.5rem; }
-    button:disabled { background-color: #555555; color: #999999; cursor: not-allowed; opacity: 0.65; }
-    button:disabled:hover { background-color: #555555; }
-    button:hover { background: #0550ae; }
-    button.secondary { background: #6e7781; }
-    button.secondary:hover { background: #0550ae; }
-    button.success { background: #1a7f37; font-weight: 700; }
-    button.success:hover { background: #116329; }
-    button.danger { background: #cf222e; }
-    button.danger:hover { background: #a40e26; }
-    button.qty-btn { padding: 0.25rem 0.6rem; margin: 0 0.25rem; font-size: 0.85rem; }
-    @keyframes pulseFlash {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.15; }
-    }
-    .flash-text {
-      animation: pulseFlash 2s infinite ease-in-out;
-    }
-    .cart-box { background: #0E2407; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1.5rem; }
-    .promo-progress { background: #163020; border: 1px solid #4ade80; color: #ffea00; padding: 0.65rem 0.9rem; border-radius: 6px; font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #2b4522; gap: 0.5rem; flex-wrap: wrap; }
-    .cart-controls { display: flex; align-items: center; }
-    .totals-box { margin-top: 1rem; padding-top: 0.5rem; }
-    .totals-row { display: flex; justify-content: space-between; margin: 0.3rem 0; }
-    .discount-row { color: #4ade80; font-weight: 600; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
-    .form-grid input, .form-grid select { width: 100%; padding: 0.55rem; border: 1px solid #A7ADB3; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; background: white; color: #222; }
-    .form-grid input.input-error, .form-grid select.input-error { border: 2px solid #cf222e; background: #fff8f8; }
-    .error-banner { color: #ff6b6b; font-weight: 600; margin: 0.5rem 0; }
-    .order-badge { background: #ddf4ff; border: 1px solid #54aeff; color: #0969da; padding: 0.6rem 0.9rem; border-radius: 6px; font-weight: 600; margin-top: 1rem; display: inline-block; }
-    .send-note { font-size: 0.9rem; color: #c3dcc7; margin-top: 0.5rem; }
-    .full-width { grid-column: 1 / -1; }
-    .city-state-zip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.75rem; grid-column: 1 / -1; }
-    textarea { width: 100%; height: 250px; margin-top: 0.75rem; padding: 0.75rem; font-family: monospace; box-sizing: border-box; border-radius: 6px; border: 1px solid #d0d7de; }
-    .hidden { display: none; }
-    @media (max-width: 550px) {
-      .form-grid, .city-state-zip { grid-template-columns: 1fr; }
+    .content-box { background: #262B27; border: 1px solid #c3dcc7; border-radius: 8px; padding: 1.5rem; }
+    .search-bar { display: flex; gap: 0.5rem; margin: 1rem 0 1.25rem 0; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 200px; padding: 0.55rem 0.75rem; border: 1px solid #A7ADB3; border-radius: 6px; font-size: 0.95rem; background: #ffffff; color: #222222; }
+    .search-btn { background: #593210; color: #ffffff; border: none; padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+    .search-btn:hover { background: #0550ae; }
+    .clear-btn { background: #6e7781; color: #ffffff; border: none; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+    .clear-btn:hover { background: #57606a; }
+
+    /* Table Styling */
+    .coa-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .coa-table th { text-align: left; padding: 0.75rem; border-bottom: 2px solid #c3dcc7; color: #ffea00; font-size: 0.95rem; }
+    .coa-table td { padding: 1rem 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: top; }
+    .coa-table tr:last-child td { border-bottom: none; }
+    .coa-img-col { width: 225px; }
+    .coa-product-title { font-size: 0.92rem; font-weight: 700; color: #ffea00; margin-bottom: 0.45rem; line-height: 1.25; }
+    .coa-img-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .coa-img { width: 100px; height: 100px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    .coa-img:hover { transform: scale(1.06); border-color: #ffea00; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+
+    /* Nested List inside Column 2 */
+    .coa-sublist { list-style: none; padding: 0; margin: 0; }
+    .coa-subitem { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: nowrap; }
+    .coa-subitem:last-child { border-bottom: none; }
+    .coa-subitem > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
+    .coa-name { font-size: 0.88rem; font-weight: 600; color: #9E9D5A; }
+    .coa-meta { font-size: 0.82rem; color: #c3dcc7; white-space: nowrap; }
+    .coa-btn { flex-shrink: 0; white-space: nowrap; font-size: 0.8rem; padding: 0.32rem 0.7rem; background: #593210; color: #ffffff; font-weight: 700; border-radius: 4px; text-decoration: none; }
+    .coa-btn:hover { background: #0550ae; }
+    .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
+
+    /* Lightbox Modal Styling */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 9, 15, 0.9); z-index: 1000; justify-content: center; align-items: center; padding: 1.5rem; cursor: zoom-out; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; text-align: center; cursor: default; }
+    .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 8px; border: 2px solid #c3dcc7; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: block; margin: 0 auto; }
+    .lightbox-caption { color: #ffea00; font-weight: 600; margin-top: 0.75rem; font-size: 1.05rem; }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; background: #593210; color: #ffffff; border: 1px solid #c3dcc7; border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; line-height: 1; }
+    .lightbox-close:hover { background: #0550ae; }
+    @media (max-width: 520px) {
+      .coa-subitem { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -78,557 +62,260 @@
   </div>
 
   <nav class="nav-bar">
-    <a href="index.html" class="nav-link active">Store</a>
-    <a href="Testing.html" class="nav-link">COA / Testing</a>
+    <a href="index.html" class="nav-link">&larr; Store</a>
+    <a href="Testing.html" class="nav-link active">COA / Testing</a>
     <a href="FAQ.html" class="nav-link">FAQ</a>
     <a href="AboutUs.html" class="nav-link">About Us</a>
   </nav>
 
-  <h1>Product Catalog</h1>
-  <div style="margin-bottom: 24px;">
-    <h1 class="flash-text" style="color: #FFD700; font-size: 1.2rem; margin: 0;">*For a limited time, enjoy SST Intro Pricing</h1>
-    <h1 class="flash-text" style="display: block; width: 100%; color: #FFD700; font-size: 1.1rem; margin: 4px 0 24px 0;">**Orals Coming Soon!</h1>
+  <div class="content-box">
+    <h1>Lab Testing &amp; Certificates of Analysis (COA)</h1>
+    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z), or click any product picture to enlarge it:</p>
+
+    <div class="search-bar">
+      <input type="text" id="coa-search" placeholder="Search by product name or batch..." onkeyup="handleSearchKey(event)">
+      <button type="button" class="search-btn" onclick="renderReports()">Search</button>
+      <button type="button" class="clear-btn" onclick="clearSearch()">Clear</button>
+    </div>
+
+    <table class="coa-table">
+      <thead>
+        <tr>
+          <th class="coa-img-col">Product</th>
+          <th>Available Lab Reports</th>
+        </tr>
+      </thead>
+      <tbody id="coa-table-body"></tbody>
+    </table>
   </div>
 
-  <div class="grid" id="product-list"></div>
-
-  <div id="image-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Enlarged product image">
-    <div class="lightbox-content">
-      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
       <div id="lightbox-caption" class="lightbox-caption"></div>
-      <div class="lightbox-controls">
-        <button type="button" class="secondary" id="lightbox-prev" onclick="stepLightbox(-1)">Prev</button>
-        <button type="button" class="secondary" id="lightbox-next" onclick="stepLightbox(1)">Next</button>
-        <button type="button" class="danger" onclick="closeLightbox()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="cart-box">
-    <h2>Your Cart</h2>
-    <div id="promo-progress" class="promo-progress">Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!</div>
-    <div id="cart-items"><p>Your cart is empty.</p></div>
-
-    <div class="totals-box">
-      <div class="totals-row">
-        <span>Subtotal:</span>
-        <span>$<span id="cart-subtotal">0.00</span></span>
-      </div>
-      <div class="totals-row discount-row hidden" id="discount-row">
-        <span>Bulk Discount:</span>
-        <span>-$<span id="cart-discount">0.00</span></span>
-      </div>
-      <div class="totals-row">
-        <span>Flat-Rate Shipping:</span>
-        <span>$<span id="cart-shipping">0.00</span></span>
-      </div>
-      <div class="totals-row">
-        <h3>Total:</h3>
-        <h3>$<span id="cart-total">0.00</span></h3>
-      </div>
-    </div>
-
-    <h3>Customer Details (All Fields Required)</h3>
-    <div id="form-error-msg" class="error-banner hidden"></div>
-    <div class="form-grid">
-      <input type="text" id="cust-name" placeholder="Full Name *" required>
-      <input type="email" id="cust-email" placeholder="Email Address *" required>
-      <input type="text" id="cust-address" class="full-width" placeholder="Street Address *" required>
-      <div class="city-state-zip">
-        <input type="text" id="cust-city" placeholder="City *" required>
-        <input type="text" id="cust-state" placeholder="State *" required>
-        <input type="text" id="cust-zip" placeholder="Zip Code *" required>
-      </div>
-      <select id="cust-payment" class="full-width" required>
-        <option value="" disabled selected>Select Payment Method *</option>
-        <option value="Bitcoin">Bitcoin</option>
-        <option value="Ethereum">Ethereum</option>
-        <option value="XMR">XMR</option>
-        <!--  
-        <option value="Litecoin">Litecoin</option>
-        <option value="TRX">Tron</option>
-        <option value="USDT-TRC20">USDT-TRC20</option>
-        -->
-      </select>
-    </div>
-
-    <button type="button" onclick="generateOrder()">Submit &amp; Generate Order</button>
-    <button type="button" class="secondary" onclick="clearCart()">Clear Cart</button>
-
-    <div id="output-section" class="hidden">
-      <div class="order-badge">Order Number: <span id="display-order-id"></span></div>
-      <h4>Order Summary:</h4>
-      <textarea id="order-text" readonly></textarea>
-      <p class="send-note">Review your order details above, then click <strong>Pay Now</strong> to complete your crypto payment.</p>
-      
-      <!-- Hidden BTCPay Pay Button Form -->
-      <form id="btcpay-form" method="POST" action="https://your-btcpay-domain.com" class="hidden">
-        <input type="hidden" name="storeId" id="btcpay-store-id" value="">
-        <input type="hidden" name="price" id="btcpay-price" value="">
-        <input type="hidden" name="currency" value="USD">
-        <input type="hidden" name="orderId" id="btcpay-order-id" value="">
-        <input type="hidden" name="buyerEmail" id="btcpay-buyer-email" value="">
-        <input type="hidden" name="checkoutDesc" id="btcpay-checkout-desc" value="">
-        <input type="hidden" name="defaultPaymentMethod" id="btcpay-payment-method" value="">
-        <input type="hidden" name="jsonResponse" value="true">
-      </form>
-
-      <div>
-        <button type="button" class="success" id="pay-now-btn" onclick="triggerBtcPay()">Pay Now</button>
-        <button type="button" onclick="copyText()">Copy Order Summary</button>
-      </div>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // BTCPAY SERVER CONFIGURATION (UPDATE THESE)
-    // ==========================================
-    const btcPayUrl = "https://YOUR-BTCPAY-DOMAIN.COM";
-    const btcPayStoreId = "YOUR_STORE_ID";
-    // ==========================================
-
-    const flatShippingRate = 20.00;
-
-    const products = [
-      { id: 1, images: ["images/teste_a.jpg"], name: "Sasquatch Testosterone E", price: 30.00, oldPrice: 35.00, desc: "300mg/ml", inStock: true },
-      { id: 4, images: ["images/testc_a.jpg"], name: "Sasquatch Testosterone C", price: 35.00, oldPrice: 40.00, desc: "250mg/ml", inStock: true },
-      { id: 7, images: ["images/testp_a.jpg"], name: "Sasquatch Testosterone P", price: 25.00, oldPrice: 30.00, desc: "100mg/ml", inStock: true },
-      { id: 9, images: ["images/testa_a.jpg"], name: "Sasquatch Testosterone A", price: 25.00, oldPrice: 30.00, desc: "125mg/ml", inStock: true },
-      { id: 10, images: ["images/sust_a.jpg"], name: "Sasquatch Sustanon 250", price: 45.00, oldPrice: 50.00, desc: "250mg/ml", inStock: true },
-      { id: 13, images: ["images/eq_a.jpg"], name: "Sasquatch Eq-Boldenone Undecylenate", price: 55.00, oldPrice: 60.00, desc: "300mg/ml", inStock: true },
-      { id: 14, images: ["images/deca_a.jpg"], name: "Sasquatch Nandrolone Decanoate (DECA)", price: 55.00, oldPrice: 60.00, desc: "200mg/ml", inStock: true },
-      { id: 15, images: ["images/evonpp_a.jpg"], name: "Evolution Nandrolone PhenylPropionate (NPP)", price: 45.00, oldPrice: 55.00, desc: "100mg/ml", inStock: false },
-      { id: 17, images: ["images/trene_a.jpg"], name: "Sasquatch Trenbolone E", price: 65.00, oldPrice: 70.00, desc: "250mg/ml", inStock: true },
-      { id: 18, images: ["images/evotrena_a.jpg"], name: "Evolution Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
-      { id: 20, images: ["images/maste_a.jpg"], name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
-      { id: 21, images: ["images/evomastp_a.jpg"], name: "Evolution Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
+    const productGroups = [
+      {
+        title: "Sasquatch Eq-Boldenone Undecylenate",
+        images: [],
+        coas: [
+          { name: "EQ (300mg/ml)", meta: "Batch #001", url: "https://example.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Masteron E",
+        images: ["images/maste_a.jpg", "images/maste_b.jpg"],
+        coas: [
+          { name: "Masteron E (200mg/ml)", meta: "Batch #001", url: "https://example.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Nandrolone Decanoate",
+        images: ["images/deca_a.jpg", "images/deca_b.jpg"],
+        coas: [
+          { name: "Nandrolone Decanoate (200mg/ml)", meta: "Batch #001", url: "https://example.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Sustanon 250",
+        images: ["images/sust_a.jpg", "images/sust_b.jpg"],
+        coas: [
+          { name: "Sustanon 250 (250mg/ml)", meta: "Batch #A0016-1", url: "https://janoshik.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Testosterone A",
+        images: ["images/testa_a.jpg", "images/testa_b.jpg"],
+        coas: [
+          { name: "Testosterone A (125mg/ml)", meta: "Batch #A0009-1", url: "https://janoshik.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Testosterone C",
+        images: ["images/testc_a.jpg", "images/testc_b.jpg"],
+        coas: [
+          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-1", url: "https://janoshik.com" },
+          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-2", url: "https://janoshik.com" },
+          { name: "Testosterone C (250mg/ml)", meta: "Batch #A0011-3", url: "https://janoshik.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Testosterone E",
+        images: ["images/teste_a.jpg", "images/teste_b.jpg"],
+        coas: [
+          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-1", url: "https://janoshik.com" },
+          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-2", url: "https://janoshik.com" },
+          { name: "Testosterone E (300mg/ml)", meta: "Batch #A0013-3", url: "https://janoshik.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Testosterone P",
+        images: ["images/testp_a.jpg", "images/testp_b.jpg"],
+        coas: [
+          { name: "Testosterone P (100mg/ml)", meta: "Batch #A0015-1", url: "https://janoshik.com" }
+        ]
+      },
+      {
+        title: "Sasquatch Trenbolone E",
+        images: ["images/trene_a.jpg", "images/trene_b.jpg"],
+        coas: [
+          { name: "Trenbolone E (250mg/ml)", meta: "Batch #A0030-1", url: "https://janoshik.com" }
+        ]
+      }
     ];
 
+    function openLightbox(imageSrc, titleText) {
+      const lightbox = document.getElementById("image-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const caption = document.getElementById("lightbox-caption");
+      if (!lightbox || !img || !caption) return;
 
-    let cart = [];
-    let currentOrderId = "";
-    let lightboxImages = [];
-    let lightboxTitle = "";
-    let lightboxIndex = 0;
-
-    function getProductImages(product) {
-      if (Array.isArray(product.images) && product.images.length > 0) {
-        return product.images.slice(0, 2);
-      }
-      if (product.image) {
-        return [product.image];
-      }
-      return [];
-    }
-
-    function openLightbox(product, index) {
-      const imgs = getProductImages(product);
-      if (imgs.length === 0) return;
-      lightboxImages = imgs;
-      lightboxTitle = product.name;
-      lightboxIndex = index;
-      updateLightboxView();
-      document.getElementById("image-lightbox").classList.remove("hidden");
-    }
-
-    function updateLightboxView() {
-      const imgEl = document.getElementById("lightbox-img");
-      const captionEl = document.getElementById("lightbox-caption");
-      const prevBtn = document.getElementById("lightbox-prev");
-      const nextBtn = document.getElementById("lightbox-next");
-      imgEl.src = lightboxImages[lightboxIndex];
-      imgEl.alt = lightboxTitle + " - Image " + (lightboxIndex + 1);
-      captionEl.textContent = lightboxTitle + " (" + (lightboxIndex + 1) + " of " + lightboxImages.length + ")";
-      const multiple = lightboxImages.length > 1;
-      prevBtn.style.display = multiple ? "inline-block" : "none";
-      nextBtn.style.display = multiple ? "inline-block" : "none";
-    }
-
-    function stepLightbox(delta) {
-      if (lightboxImages.length <= 1) return;
-      lightboxIndex = (lightboxIndex + delta + lightboxImages.length) % lightboxImages.length;
-      updateLightboxView();
+      img.src = imageSrc;
+      img.alt = titleText;
+      caption.textContent = titleText;
+      lightbox.classList.add("open");
     }
 
     function closeLightbox() {
-      document.getElementById("image-lightbox").classList.add("hidden");
+      const lightbox = document.getElementById("image-lightbox");
+      if (lightbox) {
+        lightbox.classList.remove("open");
+      }
     }
 
-    document.getElementById("image-lightbox").addEventListener("click", function(event) {
-      if (event.target === this) {
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
         closeLightbox();
       }
     });
 
-    document.addEventListener("keydown", function(event) {
-      const overlay = document.getElementById("image-lightbox");
-      if (overlay.classList.contains("hidden")) return;
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") stepLightbox(-1);
-      if (event.key === "ArrowRight") stepLightbox(1);
-    });
-
-    function getBulkDiscount(subtotal) {
-      if (subtotal >= 2000) return 200.00;
-      if (subtotal >= 1500) return 150.00;
-      if (subtotal >= 1000) return 100.00;
-      return 0.00;
-    }
-
-    function updatePromoProgress(subtotal) {
-      const progressEl = document.getElementById("promo-progress");
-      if (!progressEl) return;
-      if (subtotal === 0) {
-        progressEl.textContent = "Bulk Savings: Spend $1,000+ to save $100 | $1,500+ to save $150 | $2,000+ to save $200!";
-      } else if (subtotal < 1000) {
-        const needed = (1000 - subtotal).toFixed(2);
-        progressEl.textContent = "Add $" + needed + " more to unlock $100.00 off your order!";
-      } else if (subtotal < 1500) {
-        const needed = (1500 - subtotal).toFixed(2);
-        progressEl.textContent = "You unlocked $100.00 off! Add $" + needed + " more to upgrade to $150.00 off!";
-      } else if (subtotal < 2000) {
-        const needed = (2000 - subtotal).toFixed(2);
-        progressEl.textContent = "You unlocked $150.00 off! Add $" + needed + " more to upgrade to $200.00 off!";
-      } else {
-        progressEl.textContent = "Max Bulk Discount Unlocked: You're saving $200.00 on this order!";
+    function handleSearchKey(event) {
+      if (event.key === "Enter") {
+        renderReports();
       }
     }
 
-    function createOrderNumber() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const day = String(now.getDate()).padStart(2, "0");
-      const randomPart = Math.floor(1000 + Math.random() * 9000);
-      return "ORD-" + year + month + day + "-" + randomPart;
+    function clearSearch() {
+      const input = document.getElementById("coa-search");
+      if (input) input.value = "";
+      renderReports();
     }
 
-    function renderProducts() {
-      const list = document.getElementById("product-list");
-      if (!list) return;
-      list.innerHTML = "";
-      for (let i = 0; i < products.length; i++) {
-        const p = products[i];
-        const card = document.createElement("div");
-        card.className = "card";
-        const topDiv = document.createElement("div");
-        const headerDiv = document.createElement("div");
-        headerDiv.className = "product-header";
-        const imgs = getProductImages(p);
-        if (imgs.length > 0) {
-          const thumbsDiv = document.createElement("div");
-          thumbsDiv.className = "product-thumbs";
-          imgs.forEach(function(src, idx) {
-            const img = document.createElement("img");
-            img.src = src;
-            img.alt = p.name + " - Image " + (idx + 1);
-            img.title = "Click to enlarge";
-            img.className = "product-thumb";
-            img.addEventListener("click", function() { openLightbox(p, idx); });
-            thumbsDiv.appendChild(img);
+    function renderReports() {
+      const tbody = document.getElementById("coa-table-body");
+      const input = document.getElementById("coa-search");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      const query = input ? input.value.trim().toLowerCase() : "";
+
+      const filteredGroups = productGroups
+        .map(function(group) {
+          const matchingCoas = group.coas.filter(function(coa) {
+            if (!query) return true;
+            return (
+              group.title.toLowerCase().includes(query) ||
+              coa.name.toLowerCase().includes(query) ||
+              coa.meta.toLowerCase().includes(query)
+            );
           });
-          headerDiv.appendChild(thumbsDiv);
-        }
-        const title = document.createElement("h3");
-        title.textContent = p.name;
-        headerDiv.appendChild(title);
-        const desc = document.createElement("p");
-        desc.className = "product-desc";
-        desc.textContent = p.desc;
-        topDiv.appendChild(headerDiv);
-        topDiv.appendChild(desc);
-        const bottomDiv = document.createElement("div");
-        const priceP = document.createElement("p");
-        const strongPrice = document.createElement("strong");
-        strongPrice.textContent = "$" + Number(p.price).toFixed(2);
-        priceP.appendChild(strongPrice);
-        if (p.oldPrice) {
-          const oldSpan = document.createElement("span");
-          oldSpan.className = "old-price";
-          oldSpan.textContent = "$" + Number(p.oldPrice).toFixed(2);
-          priceP.appendChild(oldSpan);
-        }
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isAvailable = p.inStock !== false;
-        btn.disabled = !isAvailable;
-        btn.textContent = isAvailable ? "Add to Cart" : "Out of Stock";
-        btn.addEventListener("click", function() { addToCart(p.id); });
-        bottomDiv.appendChild(priceP);
-        bottomDiv.appendChild(btn);
-        card.appendChild(topDiv);
-        card.appendChild(bottomDiv);
-        list.appendChild(card);
-      }
-    }
+          return {
+            title: group.title,
+            images: group.images || (group.image ? [group.image] : []),
+            coas: matchingCoas
+          };
+        })
+        .filter(function(group) {
+          return group.coas.length > 0;
+        })
+        .sort(function(a, b) {
+          return a.title.localeCompare(b.title);
+        });
 
-    function addToCart(id) {
-      const product = products.find(function(p) { return p.id === id; });
-      if (!product) return;
-      const existing = cart.find(function(item) { return item.id === id; });
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
-      }
-      updateCart();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(function(i) { return i.id === id; });
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        removeItem(id);
-      } else {
-        updateCart();
-      }
-    }
-
-    function removeItem(id) {
-      cart = cart.filter(function(item) { return item.id !== id; });
-      updateCart();
-    }
-
-    function updateCart() {
-      const container = document.getElementById("cart-items");
-      const subtotalEl = document.getElementById("cart-subtotal");
-      const discountRow = document.getElementById("discount-row");
-      const discountEl = document.getElementById("cart-discount");
-      const shippingEl = document.getElementById("cart-shipping");
-      const totalEl = document.getElementById("cart-total");
-      container.innerHTML = "";
-      if (cart.length === 0) {
-        const emptyP = document.createElement("p");
-        emptyP.textContent = "Your cart is empty.";
-        container.appendChild(emptyP);
-        subtotalEl.textContent = "0.00";
-        discountEl.textContent = "0.00";
-        discountRow.classList.add("hidden");
-        shippingEl.textContent = "0.00";
-        totalEl.textContent = "0.00";
-        updatePromoProgress(0);
-        document.getElementById("output-section").classList.add("hidden");
+      if (filteredGroups.length === 0) {
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+        emptyCell.colSpan = 2;
+        emptyCell.className = "no-results";
+        emptyCell.textContent = "No matching lab reports found.";
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
         return;
       }
-      let subtotal = 0;
-      cart.forEach(function(item) {
-        const lineTotal = item.price * item.qty;
-        subtotal += lineTotal;
-        const row = document.createElement("div");
-        row.className = "cart-item";
-        const infoDiv = document.createElement("div");
-        const strongName = document.createElement("strong");
-        strongName.textContent = item.name;
-        infoDiv.appendChild(strongName);
-        infoDiv.appendChild(document.createTextNode(" ($" + item.price.toFixed(2) + " each)"));
-        const controlsDiv = document.createElement("div");
-        controlsDiv.className = "cart-controls";
-        const minusBtn = document.createElement("button");
-        minusBtn.type = "button";
-        minusBtn.className = "secondary qty-btn";
-        minusBtn.textContent = "-";
-        minusBtn.addEventListener("click", function() { changeQty(item.id, -1); });
-        const qtySpan = document.createElement("span");
-        qtySpan.style.minWidth = "24px";
-        qtySpan.style.textAlign = "center";
-        qtySpan.textContent = item.qty;
-        const plusBtn = document.createElement("button");
-        plusBtn.type = "button";
-        plusBtn.className = "secondary qty-btn";
-        plusBtn.textContent = "+";
-        plusBtn.addEventListener("click", function() { changeQty(item.id, 1); });
-        const lineTotalSpan = document.createElement("span");
-        lineTotalSpan.style.minWidth = "75px";
-        lineTotalSpan.style.textAlign = "right";
-        lineTotalSpan.style.margin = "0 0.5rem";
-        lineTotalSpan.textContent = "$" + lineTotal.toFixed(2);
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "danger qty-btn";
-        removeBtn.textContent = "Remove";
-        removeBtn.addEventListener("click", function() { removeItem(item.id); });
-        controlsDiv.appendChild(minusBtn);
-        controlsDiv.appendChild(qtySpan);
-        controlsDiv.appendChild(plusBtn);
-        controlsDiv.appendChild(lineTotalSpan);
-        controlsDiv.appendChild(removeBtn);
-        row.appendChild(infoDiv);
-        row.appendChild(controlsDiv);
-        container.appendChild(row);
-      });
-      updatePromoProgress(subtotal);
-      const discount = getBulkDiscount(subtotal);
-      if (discount > 0) {
-        discountEl.textContent = discount.toFixed(2);
-        discountRow.classList.remove("hidden");
-      } else {
-        discountEl.textContent = "0.00";
-        discountRow.classList.add("hidden");
-      }
-      const total = subtotal - discount + flatShippingRate;
-      subtotalEl.textContent = subtotal.toFixed(2);
-      shippingEl.textContent = flatShippingRate.toFixed(2);
-      totalEl.textContent = total.toFixed(2);
-    }
 
-    function validateForm() {
-      const fields = [
-        { id: "cust-name", label: "Full Name" },
-        { id: "cust-email", label: "Email Address" },
-        { id: "cust-address", label: "Street Address" },
-        { id: "cust-city", label: "City" },
-        { id: "cust-state", label: "State" },
-        { id: "cust-zip", label: "Zip Code" },
-        { id: "cust-payment", label: "Payment Method" }
-      ];
-      let missing = [];
-      const errorBanner = document.getElementById("form-error-msg");
-      fields.forEach(function(f) {
-        const el = document.getElementById(f.id);
-        const val = el.value.trim();
-        if (!val) {
-          el.classList.add("input-error");
-          missing.push(f.label);
-        } else if (f.id === "cust-email" && (!val.includes("@") || !val.includes("."))) {
-          el.classList.add("input-error");
-          missing.push("Valid Email Address");
-        } else {
-          el.classList.remove("input-error");
+      for (let i = 0; i < filteredGroups.length; i++) {
+        const group = filteredGroups[i];
+        const tr = document.createElement("tr");
+
+        const imgTd = document.createElement("td");
+        imgTd.className = "coa-img-col";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "coa-product-title";
+        titleDiv.textContent = group.title;
+        imgTd.appendChild(titleDiv);
+
+        const imgGroup = document.createElement("div");
+        imgGroup.className = "coa-img-group";
+
+        for (let k = 0; k < group.images.length; k++) {
+          const imgSrc = group.images[k];
+          const img = document.createElement("img");
+          img.src = imgSrc;
+          img.alt = group.title + " (" + (k + 1) + ")";
+          img.title = "Click to enlarge";
+          img.className = "coa-img";
+          img.addEventListener("click", function() {
+            openLightbox(imgSrc, group.title);
+          });
+          imgGroup.appendChild(img);
         }
-      });
-      if (missing.length > 0) {
-        errorBanner.textContent = "Please complete all required fields: " + missing.join(", ") + ".";
-        errorBanner.classList.remove("hidden");
-        document.getElementById("output-section").classList.add("hidden");
-        return false;
-      }
-      errorBanner.classList.add("hidden");
-      return true;
-    }
 
-    function mapPaymentCode(selection) {
-      const map = {
-        "Bitcoin": "BTC",
-        "Ethereum": "ETH",
-        "XMR": "XMR",
-        "Litecoin": "LTC",
-        "TRX": "TRX",
-        "USDT-TRC20": "USDT_TRON"
-      };
-      return map[selection] || "";
-    }
+        imgTd.appendChild(imgGroup);
 
-    function generateOrder() {
-      if (cart.length === 0) {
-        alert("Please add at least one item to your cart first.");
-        return;
-      }
-      if (!validateForm()) return;
-      currentOrderId = createOrderNumber();
-      document.getElementById("display-order-id").textContent = currentOrderId;
-      const name = document.getElementById("cust-name").value.trim();
-      const email = document.getElementById("cust-email").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-      const city = document.getElementById("cust-city").value.trim();
-      const state = document.getElementById("cust-state").value.trim();
-      const zip = document.getElementById("cust-zip").value.trim();
-      const payment = document.getElementById("cust-payment").value;
-      let subtotal = 0;
-      let compactItems = [];
-      let lines = [
-        "NEW ORDER REQUEST",
-        "Order Number: " + currentOrderId,
-        "-------------------------",
-        "Name: " + name,
-        "Email: " + email,
-        "Address: " + address,
-        "City/State/Zip: " + city + ", " + state + " " + zip,
-        "Payment Method: " + payment,
-        "-------------------------",
-        "ITEMS:"
-      ];
-      cart.forEach(function(item) {
-        const lineTotal = item.price * item.qty;
-        subtotal += lineTotal;
-        lines.push(item.qty + "x " + item.name + " @ $" + item.price.toFixed(2) + " = $" + lineTotal.toFixed(2));
-        compactItems.push(item.qty + "x " + item.name);
-      });
-      const discount = getBulkDiscount(subtotal);
-      const total = subtotal - discount + flatShippingRate;
-      lines.push("-------------------------");
-      lines.push("Subtotal: $" + subtotal.toFixed(2));
-      if (discount > 0) {
-        lines.push("Bulk Discount: -$" + discount.toFixed(2));
-      }
-      lines.push("Shipping (Flat Rate): $" + flatShippingRate.toFixed(2));
-      lines.push("ORDER TOTAL: $" + total.toFixed(2));
-      document.getElementById("order-text").value = lines.join("\n");
-      // Populate hidden BTCPay form fields
-      const checkoutSummary = currentOrderId + " | Items: " + compactItems.join(", ") + " | Ship to: " + name + ", " + address + ", " + city + ", " + state + " " + zip;
-      document.getElementById("btcpay-form").action = btcPayUrl + "/api/v1/invoices";
-      document.getElementById("btcpay-store-id").value = btcPayStoreId;
-      document.getElementById("btcpay-price").value = total.toFixed(2);
-      document.getElementById("btcpay-order-id").value = currentOrderId;
-      document.getElementById("btcpay-buyer-email").value = email;
-      document.getElementById("btcpay-checkout-desc").value = checkoutSummary;
-      document.getElementById("btcpay-payment-method").value = mapPaymentCode(payment);
-      document.getElementById("output-section").classList.remove("hidden");
-    }
+        const listTd = document.createElement("td");
+        const ul = document.createElement("ul");
+        ul.className = "coa-sublist";
+        for (let j = 0; j < group.coas.length; j++) {
+          const coa = group.coas[j];
+          const li = document.createElement("li");
+          li.className = "coa-subitem";
 
-    function triggerBtcPay() {
-      const form = document.getElementById("btcpay-form");
-      const payBtn = document.getElementById("pay-now-btn");
-      if (btcPayStoreId === "YOUR_STORE_ID" || btcPayUrl.includes("YOUR-BTCPAY-DOMAIN")) {
-        alert("BTCPay Server URL and Store ID have not been configured yet.");
-        return;
-      }
-      payBtn.disabled = true;
-      payBtn.textContent = "Opening Invoice...";
-      const formData = new FormData(form);
-      fetch(form.action, {
-        method: "POST",
-        body: formData
-      })
-      .then(function(response) {
-        if (!response.ok) throw new Error("Failed to create BTCPay invoice");
-        return response.json();
-      })
-      .then(function(data) {
-        if (window.btcpay && data.invoiceId) {
-          window.btcpay.showInvoice(data.invoiceId);
-        } else if (data.url) {
-          window.open(data.url, "_blank");
+          const infoDiv = document.createElement("div");
+          const nameDiv = document.createElement("span");
+          nameDiv.className = "coa-name";
+          nameDiv.textContent = coa.name;
+
+          const metaDiv = document.createElement("span");
+          metaDiv.className = "coa-meta";
+          metaDiv.textContent = " • " + coa.meta;
+
+          infoDiv.appendChild(nameDiv);
+          infoDiv.appendChild(metaDiv);
+
+          const link = document.createElement("a");
+          link.href = coa.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.className = "coa-btn";
+          link.textContent = "View COA";
+
+          li.appendChild(infoDiv);
+          li.appendChild(link);
+          ul.appendChild(li);
         }
-      })
-      .catch(function(err) {
-        console.error(err);
-        // Fallback to standard form submission if CORS blocks fetch
-        form.querySelector('input[name="jsonResponse"]').value = "false";
-        form.submit();
-      })
-      .finally(function() {
-        payBtn.disabled = false;
-        payBtn.textContent = "Pay Now";
-      });
+        listTd.appendChild(ul);
+
+        tr.appendChild(imgTd);
+        tr.appendChild(listTd);
+        tbody.appendChild(tr);
+      }
     }
 
-    function copyText() {
-      const box = document.getElementById("order-text");
-      box.select();
-      navigator.clipboard.writeText(box.value);
-      alert("Order " + currentOrderId + " copied to clipboard!");
-    }
-
-    function clearCart() {
-      cart = [];
-      currentOrderId = "";
-      updateCart();
-      document.getElementById("form-error-msg").classList.add("hidden");
-    }
-
-    renderProducts();
+    renderReports();
   </script>
 </body>
 </html>
