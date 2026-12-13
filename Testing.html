@@ -21,29 +21,18 @@
     .clear-btn:hover { background: #57606a; }
     .coa-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
     .coa-table th { text-align: left; padding: 0.75rem; border-bottom: 2px solid #c3dcc7; color: #ffea00; font-size: 0.95rem; }
-    .coa-table td { padding: 1rem 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: top; }
+    .coa-table td { padding: 0.75rem; border-bottom: 1px solid #3c443e; vertical-align: top; }
     .coa-table tr:last-child td { border-bottom: none; }
-    .coa-img-col { width: 225px; }
-    .coa-product-title { font-size: 0.92rem; font-weight: 700; color: #ffea00; margin-bottom: 0.45rem; line-height: 1.25; }
-    .coa-img-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .coa-img { width: 100px; height: 100px; object-fit: cover; border-radius: 6px; border: 1px solid #c3dcc7; background: #0f2419; display: block; cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
-    .coa-img:hover { transform: scale(1.06); border-color: #ffea00; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
     .coa-sublist { list-style: none; padding: 0; margin: 0; }
     .coa-subitem { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed #3c443e; flex-wrap: nowrap; }
     .coa-subitem:last-child { border-bottom: none; }
     .coa-subitem > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
-    .coa-name { font-size: 0.88rem; font-weight: 600; color: #9E9D5A; }
+    .coa-name { font-size: 0.88rem; font-weight: 700; color: #9E9D5A; }
+    .coa-name-two { font-size: 0.88rem; font-weight: 600; color: #9E9D5A; }
     .coa-meta { font-size: 0.82rem; color: #c3dcc7; white-space: nowrap; }
     .coa-btn { flex-shrink: 0; white-space: nowrap; font-size: 0.8rem; padding: 0.32rem 0.7rem; background: #593210; color: #ffffff; font-weight: 700; border-radius: 4px; text-decoration: none; }
     .coa-btn:hover { background: #0550ae; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
-    .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 9, 15, 0.9); z-index: 1000; justify-content: center; align-items: center; padding: 1.5rem; cursor: zoom-out; }
-    .lightbox-overlay.open { display: flex; }
-    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; text-align: center; cursor: default; }
-    .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 8px; border: 2px solid #c3dcc7; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: block; margin: 0 auto; }
-    .lightbox-caption { color: #ffea00; font-weight: 600; margin-top: 0.75rem; font-size: 1.05rem; }
-    .lightbox-close { position: absolute; top: -14px; right: -14px; background: #593210; color: #ffffff; border: 1px solid #c3dcc7; border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; line-height: 1; }
-    .lightbox-close:hover { background: #0550ae; }
     @media (max-width: 520px) {
       .coa-subitem { flex-wrap: wrap; }
     }
@@ -64,7 +53,7 @@
 
   <div class="content-box">
     <h1>Lab Testing &amp; Certificates of Analysis (COA)</h1>
-    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z), or click any product picture to enlarge it:</p>
+    <p>Select any product below to view its third-party lab testing reports (listed A&ndash;Z):</p>
 
     <div class="search-bar">
       <input type="text" id="coa-search" placeholder="Search by product name or batch..." onkeyup="handleSearchKey(event)">
@@ -75,7 +64,6 @@
     <table class="coa-table">
       <thead>
         <tr>
-          <th class="coa-img-col">Product</th>
           <th>Available Lab Reports</th>
         </tr>
       </thead>
@@ -83,109 +71,67 @@
     </table>
   </div>
 
-  <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-      <img id="lightbox-img" src="" alt="" class="lightbox-img">
-      <div id="lightbox-caption" class="lightbox-caption"></div>
-    </div>
-  </div>
-
   <script>
     const productGroups = [
       {
         title: "Eq-Boldenone Undecylenate",
-        images: ["EQChem.png"],
         coas: [
-          { name: "EQ", meta: "Batch #001", url: "https://example.com" }
+          { name: "EQ", name-two: "boldenone undecylenate", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
         title: "Masteron E",
-        images: [],
         coas: [
           { name: "Masteron E", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
         title: "Nandrolone Decanoate",
-        images: [],
         coas: [
           { name: "Nandrolone Decanoate", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
         title: "Sustanon 250",
-        images: [],
         coas: [
-          { name: "Sustanon 250", meta: "Batch #A0016-1", url: "https://janoshik.com" }
+          { name: "Sustanon 250", meta: "Batch #A0016-1", url: "https://janoshik.com/tests/56971-Sustanon_250_4DUKUGRKXBVT" }
         ]
       },
       {
         title: "Testosterone A",
-        images: [],
         coas: [
-          { name: "Testosterone A", meta: "Batch #A0009-1", url: "https://janoshik.com" }
+          { name: "Testosterone A", meta: "Batch #A0009-1", url: "https://janoshik.com/tests/56973-Testosterone_Acetate_HG1PS7SFYPC9" }
         ]
       },
       {
         title: "Testosterone C",
-        images: [],
         coas: [
-          { name: "Testosterone C", meta: "Batch #A0011-1", url: "https://janoshik.com" },
-          { name: "Testosterone C", meta: "Batch #A0011-2", url: "https://janoshik.com" },
-          { name: "Testosterone C", meta: "Batch #A0011-3", url: "https://janoshik.com" }
+          { name: "Testosterone C", meta: "Batch #A0011-1", url: "https://janoshik.com/tests/56974-Testosterone_Cypionate_QTDY44I8FU9Z" },
+          { name: "Testosterone C", meta: "Batch #A0011-2", url: "https://janoshik.com/tests/56975-Testosterone_Cypionate_XY7M24166NT9" },
+          { name: "Testosterone C", meta: "Batch #A0011-3", url: "https://janoshik.com/tests/56976-Testosterone_Cypionate_G49SDAELSI58" }
         ]
       },
       {
         title: "Testosterone E",
-        images: [],
         coas: [
-          { name: "Testosterone E", meta: "Batch #A0013-1", url: "https://janoshik.com" },
-          { name: "Testosterone E", meta: "Batch #A0013-2", url: "https://janoshik.com" },
-          { name: "Testosterone E", meta: "Batch #A0013-3", url: "https://janoshik.com" }
+          { name: "Testosterone E", meta: "Batch #A0013-1", url: "https://janoshik.com/tests/56976-Testosterone_Cypionate_G49SDAELSI58" },
+          { name: "Testosterone E", meta: "Batch #A0013-2", url: "https://verify.janoshik.com/tests/56978-Testosterone_Enanthate_BNJ32D1TRHZ6" },
+          { name: "Testosterone E", meta: "Batch #A0013-3", url: "https://janoshik.com/tests/56979-Testosterone_Enanthate_A2CJUKX57B1V" }
         ]
       },
       {
         title: "Testosterone P",
-        images: [],
         coas: [
-          { name: "Testosterone P", meta: "Batch #A0015-1", url: "https://janoshik.com" }
+          { name: "Testosterone P", meta: "Batch #A0015-1", url: "https://janoshik.com/tests/56972-Testosterone_Propionate_917JP4HMB1HC" }
         ]
       },
       {
         title: "Trenbolone E",
-        images: [],
         coas: [
-          { name: "Trenbolone E", meta: "Batch #A0030-1", url: "https://janoshik.com" }
+          { name: "Trenbolone E", meta: "Batch #A0030-1", url: "https://janoshik.com/tests/56970-Trenbolone_Enanthate_Q8IGSL4J5UZH" }
         ]
       }
     ];
-
-    function openLightbox(imageSrc, titleText) {
-      const lightbox = document.getElementById("image-lightbox");
-      const img = document.getElementById("lightbox-img");
-      const caption = document.getElementById("lightbox-caption");
-      if (!lightbox || !img || !caption) return;
-
-      img.src = imageSrc;
-      img.alt = titleText;
-      caption.textContent = titleText;
-      lightbox.classList.add("open");
-    }
-
-    function closeLightbox() {
-      const lightbox = document.getElementById("image-lightbox");
-      if (lightbox) {
-        lightbox.classList.remove("open");
-      }
-    }
-
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
-    });
 
     function handleSearchKey(event) {
       if (event.key === "Enter") {
@@ -218,7 +164,6 @@
           });
           return {
             title: group.title,
-            images: group.images || (group.image ? [group.image] : []),
             coas: matchingCoas
           };
         })
@@ -232,7 +177,6 @@
       if (filteredGroups.length === 0) {
         const emptyRow = document.createElement("tr");
         const emptyCell = document.createElement("td");
-        emptyCell.colSpan = 2;
         emptyCell.className = "no-results";
         emptyCell.textContent = "No matching lab reports found.";
         emptyRow.appendChild(emptyCell);
@@ -243,36 +187,10 @@
       for (let i = 0; i < filteredGroups.length; i++) {
         const group = filteredGroups[i];
         const tr = document.createElement("tr");
-
-        const imgTd = document.createElement("td");
-        imgTd.className = "coa-img-col";
-
-        const titleDiv = document.createElement("div");
-        titleDiv.className = "coa-product-title";
-        titleDiv.textContent = group.title;
-        imgTd.appendChild(titleDiv);
-
-        const imgGroup = document.createElement("div");
-        imgGroup.className = "coa-img-group";
-
-        for (let k = 0; k < group.images.length; k++) {
-          const imgSrc = group.images[k];
-          const img = document.createElement("img");
-          img.src = imgSrc;
-          img.alt = group.title + " (" + (k + 1) + ")";
-          img.title = "Click to enlarge";
-          img.className = "coa-img";
-          img.addEventListener("click", function() {
-            openLightbox(imgSrc, group.title);
-          });
-          imgGroup.appendChild(img);
-        }
-
-        imgTd.appendChild(imgGroup);
-
         const listTd = document.createElement("td");
         const ul = document.createElement("ul");
         ul.className = "coa-sublist";
+
         for (let j = 0; j < group.coas.length; j++) {
           const coa = group.coas[j];
           const li = document.createElement("li");
@@ -301,9 +219,8 @@
           li.appendChild(link);
           ul.appendChild(li);
         }
-        listTd.appendChild(ul);
 
-        tr.appendChild(imgTd);
+        listTd.appendChild(ul);
         tr.appendChild(listTd);
         tbody.appendChild(tr);
       }
