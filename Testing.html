@@ -29,11 +29,17 @@
     .coa-subitem > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
     .coa-name { font-size: 0.88rem; font-weight: 700; color: #9E9D5A; }
     if (coa.nameTwo) {
-        const nameTwoDiv = document.createElement("span");
-        nameTwoDiv.className = "coa-name-two";
-        nameTwoDiv.textContent = " • " + coa.nameTwo;
-        infoDiv.appendChild(nameTwoDiv);
-}
+      const dotSpan = document.createElement("span");
+      dotSpan.style.color = "#c3dcc7";
+      dotSpan.textContent = " • ";
+      infoDiv.appendChild(dotSpan);
+    
+      const nameTwoDiv = document.createElement("span");
+      nameTwoDiv.className = "coa-name-two";
+      nameTwoDiv.textContent = coa.nameTwo;
+      infoDiv.appendChild(nameTwoDiv);
+    }
+
     .coa-meta { font-size: 0.82rem; color: #c3dcc7; white-space: nowrap; }
     .coa-btn { flex-shrink: 0; white-space: nowrap; font-size: 0.8rem; padding: 0.32rem 0.7rem; background: #593210; color: #ffffff; font-weight: 700; border-radius: 4px; text-decoration: none; }
     .coa-btn:hover { background: #0550ae; }
@@ -87,13 +93,13 @@
       {
         title: "Masteron E",
         coas: [
-          { name: "Masteron E", meta: "Batch #001", url: "https://example.com" }
+          { name: "Masteron E", nameTwo: "drostanolone enanthate", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
         title: "Nandrolone Decanoate",
         coas: [
-          { name: "Nandrolone Decanoate", meta: "Batch #001", url: "https://example.com" }
+          { name: "DECA", nameTwo: "nandrolone decanoate", meta: "Batch #001", url: "https://example.com" }
         ]
       },
       {
@@ -105,35 +111,35 @@
       {
         title: "Testosterone A",
         coas: [
-          { name: "Testosterone A", meta: "Batch #A0009-1", url: "https://janoshik.com" }
+          { name: "Testosterone A", nameTwo: "testosterone acetate", meta: "Batch #A0009-1", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Testosterone C",
         coas: [
-          { name: "Testosterone C", meta: "Batch #A0011-1", url: "https://janoshik.com" },
-          { name: "Testosterone C", meta: "Batch #A0011-2", url: "https://janoshik.com" },
-          { name: "Testosterone C", meta: "Batch #A0011-3", url: "https://janoshik.com" }
+          { name: "Testosterone C", nameTwo: "testosterone cypionate ", meta: "Batch #A0011-1", url: "https://janoshik.com" },
+          { name: "Testosterone C", nameTwo: "testosterone cypionate ", meta: "Batch #A0011-2", url: "https://janoshik.com" },
+          { name: "Testosterone C", nameTwo: "testosterone cypionate ", meta: "Batch #A0011-3", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Testosterone E",
         coas: [
-          { name: "Testosterone E", meta: "Batch #A0013-1", url: "https://janoshik.com" },
-          { name: "Testosterone E", meta: "Batch #A0013-2", url: "https://janoshik.com" },
-          { name: "Testosterone E", meta: "Batch #A0013-3", url: "https://janoshik.com" }
+          { name: "Testosterone E", nameTwo: "testosterone enanthate ", meta: "Batch #A0013-1", url: "https://janoshik.com" },
+          { name: "Testosterone E", nameTwo: "testosterone enanthate ", meta: "Batch #A0013-2", url: "https://janoshik.com" },
+          { name: "Testosterone E", nameTwo: "testosterone enanthate ", meta: "Batch #A0013-3", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Testosterone P",
         coas: [
-          { name: "Testosterone P", meta: "Batch #A0015-1", url: "https://janoshik.com" }
+          { name: "Testosterone P", nameTwo: "testosterone propionate ", meta: "Batch #A0015-1", url: "https://janoshik.com" }
         ]
       },
       {
         title: "Trenbolone E",
         coas: [
-          { name: "Trenbolone E", meta: "Batch #A0030-1", url: "https://janoshik.com" }
+          { name: "Trenbolone E", nameTwo: "trenbolone enanthate ", meta: "Batch #A0030-1", url: "https://janoshik.com" }
         ]
       }
     ];
