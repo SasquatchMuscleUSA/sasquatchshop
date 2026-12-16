@@ -38,7 +38,6 @@
     .coa-subitem.is-rejected .coa-name-two,
     .coa-subitem.is-rejected .coa-meta { text-decoration: line-through; opacity: 0.65;  }
     .rejected-badge {display: inline-block;background-color: #b91c1c; color: #ffffff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.45rem; border: 1px solid #fca5a5; border-radius: 4px;margin-left: 0.4rem;text-decoration: none !important;opacity: 1 !important; vertical-align: middle; }
-    .rejected-img { height: 20px; width: auto; margin-left: 0.4rem; vertical-align: middle; background: #163020 }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
     @media (max-width: 520px) {
       .coa-subitem { flex-wrap: wrap; }
@@ -228,12 +227,11 @@
           infoDiv.appendChild(metaDiv);
 
          if (coa.rejected) {
-          const badgeImg = document.createElement("img");
-          badgeImg.src = "images/RejectedImage1.png";
-          badgeImg.alt = "Rejected";
-          badgeImg.className = "rejected-img";
-          infoDiv.appendChild(badgeImg);
-        }
+            const badge = document.createElement("span");
+            badge.className = "rejected-badge";
+            badge.textContent = "Rejected";
+            infoDiv.appendChild(badge);
+          }
 
 
           const link = document.createElement("a");
