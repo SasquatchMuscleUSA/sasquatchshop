@@ -217,10 +217,10 @@
         const ul = document.createElement("ul");
         ul.className = "coa-sublist";
 
-          for (let j = 0; j < group.coas.length; j++) {
+        for (let j = 0; j < group.coas.length; j++) {
           const coa = group.coas[j];
           const li = document.createElement("li");
-          li.className = "coa-subitem";
+          li.className = "coa-subitem" + (coa.rejected ? " is-rejected" : "");
 
           const infoDiv = document.createElement("div");
           const nameDiv = document.createElement("span");
@@ -228,22 +228,29 @@
           nameDiv.textContent = coa.name;
           infoDiv.appendChild(nameDiv);
 
-        if (coa.nameTwo) {
-          const dotSpan = document.createElement("span");
-          dotSpan.className = "coa-meta";
-          dotSpan.textContent = "\u2022";
-          infoDiv.appendChild(dotSpan);
-        
-          const nameTwoDiv = document.createElement("span");
-          nameTwoDiv.className = "coa-name-two";
-          nameTwoDiv.textContent = coa.nameTwo;
-          infoDiv.appendChild(nameTwoDiv);
-      }
+          if (coa.nameTwo) {
+            const dotSpan = document.createElement("span");
+            dotSpan.className = "coa-meta";
+            dotSpan.textContent = "\u2022";
+            infoDiv.appendChild(dotSpan);
+
+            const nameTwoDiv = document.createElement("span");
+            nameTwoDiv.className = "coa-name-two";
+            nameTwoDiv.textContent = coa.nameTwo;
+            infoDiv.appendChild(nameTwoDiv);
+          }
 
           const metaDiv = document.createElement("span");
           metaDiv.className = "coa-meta";
           metaDiv.textContent = " • " + coa.meta;
           infoDiv.appendChild(metaDiv);
+
+          if (coa.rejected) {
+            const badge = document.createElement("span");
+            badge.className = "rejected-badge";
+            badge.textContent = "Rejected";
+            infoDiv.appendChild(badge);
+          }
 
           const link = document.createElement("a");
           link.href = coa.url;
@@ -256,6 +263,7 @@
           li.appendChild(link);
           ul.appendChild(li);
         }
+
 
 
         listTd.appendChild(ul);
