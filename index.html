@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sasquatch Muscle Store</title>
   <!-- REPLACE WITH YOUR ACTUAL BTCPAY SERVER DOMAIN -->
-  <script src="https://your-btcpay-domain.com"></script>
+  <script src="https://sasquatchmuscleusa.com"></script>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #9E9D5A; background-color: #02090F; }
     .banner-wrapper { margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid #c3dcc7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); background: #0f2419; }
@@ -142,7 +142,7 @@
       <select id="cust-payment" class="full-width" required>
         <option value="" disabled selected>Select Payment Method *</option>
         <option value="Bitcoin">Bitcoin</option>
-        <option value="Ethereum">Ethereum</option>
+        <option value="Litecoin">Litecoin</option>
         <option value="XMR">XMR</option>
         <!--  
         <option value="Litecoin">Litecoin</option>
@@ -162,7 +162,7 @@
       <p class="send-note">Review your order details above, then click <strong>Pay Now</strong> to complete your crypto payment.</p>
       
       <!-- Hidden BTCPay Pay Button Form -->
-      <form id="btcpay-form" method="POST" action="https://your-btcpay-domain.com" class="hidden">
+      <form id="btcpay-form" method="POST" action="https://sasquatchmuscleusa.com" class="hidden">
         <input type="hidden" name="storeId" id="btcpay-store-id" value="">
         <input type="hidden" name="price" id="btcpay-price" value="">
         <input type="hidden" name="currency" value="USD">
@@ -184,8 +184,9 @@
     // ==========================================
     // BTCPAY SERVER CONFIGURATION (UPDATE THESE)
     // ==========================================
-    const btcPayUrl = "https://YOUR-BTCPAY-DOMAIN.COM";
-    const btcPayStoreId = "YOUR_STORE_ID";
+    const btcPayUrl = "https://sasquatchmuscleusa.com";
+    const btcPayStoreId = "9p8ZWLSXcuF9wBJLpxwkbn1k1PfWRVTe3Np64L3c6buW";
+
     // ==========================================
 
     const flatShippingRate = 20.00;
