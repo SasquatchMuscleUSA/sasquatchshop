@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sasquatch Muscle Store</title>
   <!-- REPLACE WITH YOUR ACTUAL BTCPAY SERVER DOMAIN -->
-  <script src="https://sasquatchmuscleusa.com"></script>
+  <script src="https://pay.sasquatchmuscleusa.com"></script>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #9E9D5A; background-color: #02090F; }
     .banner-wrapper { margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid #c3dcc7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); background: #0f2419; }
@@ -74,7 +74,7 @@
 <body>
 
   <div class="banner-wrapper">
-    <img src="SasquatchLargeBanner.jpg" alt="Sasquatch Muscle" class="banner-img">
+    <img src="SasquatchLargeBanner.webp" alt="Sasquatch Muscle" class="banner-img" fetchpriority="high">
   </div>
 
   <nav class="nav-bar">
@@ -162,7 +162,7 @@
       <p class="send-note">Review your order details above, then click <strong>Pay Now</strong> to complete your crypto payment.</p>
       
       <!-- Hidden BTCPay Pay Button Form -->
-      <form id="btcpay-form" method="POST" action="https://sasquatchmuscleusa.com" class="hidden">
+      <form id="btcpay-form" method="POST" action="https://pay.sasquatchmuscleusa.com" class="hidden">
         <input type="hidden" name="storeId" id="btcpay-store-id" value="">
         <input type="hidden" name="price" id="btcpay-price" value="">
         <input type="hidden" name="currency" value="USD">
@@ -184,7 +184,7 @@
     // ==========================================
     // BTCPAY SERVER CONFIGURATION (UPDATE THESE)
     // ==========================================
-    const btcPayUrl = "https://sasquatchmuscleusa.com";
+    const btcPayUrl = "https://pay.sasquatchmuscleusa.com";
     const btcPayStoreId = "9p8ZWLSXcuF9wBJLpxwkbn1k1PfWRVTe3Np64L3c6buW";
 
     // ==========================================
@@ -192,18 +192,18 @@
     const flatShippingRate = 20.00;
 
     const products = [
-      { id: 1, images: ["images/teste_a.jpg"], name: "Sasquatch Testosterone E", price: 30.00, oldPrice: 35.00, desc: "300mg/ml", inStock: true },
-      { id: 4, images: ["images/testc_a.jpg"], name: "Sasquatch Testosterone C", price: 35.00, oldPrice: 40.00, desc: "250mg/ml", inStock: true },
-      { id: 7, images: ["images/testp_a.jpg"], name: "Sasquatch Testosterone P", price: 25.00, oldPrice: 30.00, desc: "100mg/ml", inStock: true },
-      { id: 9, images: ["images/testa_a.jpg"], name: "Sasquatch Testosterone A", price: 25.00, oldPrice: 30.00, desc: "125mg/ml", inStock: true },
-      { id: 10, images: ["images/sust_a.jpg"], name: "Sasquatch Sustanon 250", price: 45.00, oldPrice: 50.00, desc: "250mg/ml", inStock: true },
-      { id: 13, images: ["images/eq_a.jpg"], name: "Sasquatch Eq-Boldenone Undecylenate", price: 55.00, oldPrice: 60.00, desc: "300mg/ml", inStock: true },
-      { id: 14, images: ["images/deca_a.jpg"], name: "Sasquatch Nandrolone Decanoate (DECA)", price: 55.00, oldPrice: 60.00, desc: "200mg/ml", inStock: true },
-      { id: 15, images: ["images/evonpp_a.jpg"], name: "Evolution Nandrolone PhenylPropionate (NPP)", price: 45.00, oldPrice: 55.00, desc: "100mg/ml", inStock: false },
-      { id: 17, images: ["images/trene_a.jpg"], name: "Sasquatch Trenbolone E", price: 65.00, oldPrice: 70.00, desc: "250mg/ml", inStock: true },
-      { id: 18, images: ["images/evotrena_a.jpg"], name: "Evolution Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
-      { id: 20, images: ["images/maste_a.jpg"], name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
-      { id: 21, images: ["images/evomastp_a.jpg"], name: "Evolution Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
+      { id: 1, images: ["images/teste_a.webp"], name: "Sasquatch Testosterone E", price: 30.00, oldPrice: 35.00, desc: "300mg/ml", inStock: true },
+      { id: 4, images: ["images/testc_a.webp"], name: "Sasquatch Testosterone C", price: 35.00, oldPrice: 40.00, desc: "250mg/ml", inStock: true },
+      { id: 7, images: ["images/testp_a.webp"], name: "Sasquatch Testosterone P", price: 25.00, oldPrice: 30.00, desc: "100mg/ml", inStock: true },
+      { id: 9, images: ["images/testa_a.webp"], name: "Sasquatch Testosterone A", price: 25.00, oldPrice: 30.00, desc: "125mg/ml", inStock: true },
+      { id: 10, images: ["images/sust_a.webp"], name: "Sasquatch Sustanon 250", price: 45.00, oldPrice: 50.00, desc: "250mg/ml", inStock: true },
+      { id: 13, images: ["images/eq_a.webp"], name: "Sasquatch Eq-Boldenone Undecylenate", price: 55.00, oldPrice: 60.00, desc: "300mg/ml", inStock: true },
+      { id: 14, images: ["images/deca_a.webp"], name: "Sasquatch Nandrolone Decanoate (DECA)", price: 55.00, oldPrice: 60.00, desc: "200mg/ml", inStock: true },
+      { id: 15, images: ["images/evonpp_a.webp"], name: "Evolution Nandrolone PhenylPropionate (NPP)", price: 45.00, oldPrice: 55.00, desc: "100mg/ml", inStock: false },
+      { id: 17, images: ["images/trene_a.webp"], name: "Sasquatch Trenbolone E", price: 65.00, oldPrice: 70.00, desc: "250mg/ml", inStock: true },
+      { id: 18, images: ["images/evotrena_a.webp"], name: "Evolution Trenbolone A", price: 55.00, oldPrice: 60.00, desc: "100mg/ml", inStock: false },
+      { id: 20, images: ["images/maste_a.webp"], name: "Sasquatch Masteron E", price: 70.00, oldPrice: 75.00, desc: "200mg/ml", inStock: true },
+      { id: 21, images: ["images/evomastp_a.webp"], name: "Evolution Masteron P", price: 60.00, oldPrice: 65.00, desc: "100mg/ml", inStock: false }
     ];
 
 
