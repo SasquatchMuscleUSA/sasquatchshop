@@ -32,6 +32,11 @@
     .faq-item[open] .faq-icon { transform: rotate(45deg); color: #ffea00; }
     .faq-answer { padding: 0 1rem 1rem 1rem; color: #c3dcc7; font-size: 0.95rem; line-height: 1.55; border-top: 1px dashed #3c443e; margin-top: 0.25rem; padding-top: 0.75rem; }
     .faq-answer a { color: #ffea00; text-decoration: underline; }
+    .faq-answer p { margin: 0 0 0.75rem 0; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+    .faq-answer p:has(+ ul) { margin-bottom: 0.4rem; }
+    .faq-answer ul { margin: 0 0 0.75rem 0; padding-left: 1.4rem; }
+    .faq-answer li { margin-bottom: 0.35rem; }
     .no-results { color: #b0b8c0; padding: 1rem 0; font-style: italic; text-align: center; }
   </style>
 </head>
@@ -62,14 +67,14 @@
   </div>
 
   <script>
-        const faqs = [
+    const faqs = [
       {
         question: "How do I place an order?",
         answer: "Add your desired items to the cart on the <a href='index.html'>Store</a> page, fill out all required shipping and payment fields. <strong>DO NOT</strong> use fake names as this can cause shipping issues. Finally click <strong>Submit &amp; Generate Order</strong> and complete Crypto Payment and wait for confirmation."
       },
       {
         question: "Are there Minimum or Bulk Orders?",
-        answer: "Currently, there is no minimum order requirement (subject to change). Bulk order discounts are available starting at the following order tiers: $1,000, $1,500, and $2,000+ (see discount within your shopping cart."
+        answer: "Currently, there is no minimum order requirement (subject to change). Bulk order discounts are available starting at the following order tiers: $1,000, $1,500, and $2,000+ (see discount within your shopping cart)."
       },
       {
         question: "What payment methods do you accept?",
@@ -78,6 +83,19 @@
       {
         question: "How much is shipping and how fast do orders ship?",
         answer: "Shipping is a flat rate of <strong>$20.00</strong> per order. Orders are typically processed and shipped within 24&ndash;48 hours after cryptocurrency payment confirmation. This <strong>excludes</strong> weekends, major holidays, and any other time the mail system is not operating. <strong>We are not responsible for packages left undelivered due to incorrect shipping information at the time of order creation.</strong>"
+      },
+      {
+        question: "What if my order arrives damaged? How do I qualify for a reshipment?",
+        answer: `
+          <p>To protect against transit damage and verify claims, all damaged-item reshipments require <strong>uninterrupted video proof of the original package opening</strong>. Videos or photos of broken vials inside an already-opened box are not sufficient for a replacement.</p>
+          <p>Please ensure your video clearly captures:</p>
+          <ul>
+            <li>The <strong>unopened outer box</strong> (showing exterior damage and intact original tape)</li>
+            <li>The <strong>shipping label</strong> showing your name/ownership</li>
+            <li><strong>Opening the package</strong> on camera, including the original placement of interior padding and the condition of the vials</li>
+          </ul>
+          <p>Email your <strong>Order Number</strong> and video to <a href="mailto:SasquatchMuscleUSA@proton.me">SasquatchMuscleUSA@proton.me</a> within <strong>[48 hours / 7 days]</strong> of delivery, and we will process your replacement once reviewed.</p>
+        `
       },
       {
         question: "Do you provide Stealth Shipping?",
@@ -138,4 +156,3 @@
   </script>
 </body>
 </html>
-
